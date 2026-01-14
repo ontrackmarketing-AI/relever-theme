@@ -1,0 +1,283 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Relever",
+    "theme_version": "1.0.0",
+    "theme_author": "Relever",
+    "theme_documentation_url": "https://relever.com",
+    "theme_support_url": "mailto:hello@relever.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_dark",
+        "label": "Primary Dark",
+        "default": "#1a1a1a",
+        "info": "Used for text headings and accents"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_gold",
+        "label": "Primary Gold",
+        "default": "#c9a227",
+        "info": "Used for accents, buttons, and highlights"
+      },
+      {
+        "type": "header",
+        "content": "Background Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Main Background",
+        "default": "#ffffff",
+        "info": "Primary background color (white)"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface Background",
+        "default": "#fafafa",
+        "info": "Card and section backgrounds"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_alt",
+        "label": "Alternate Surface",
+        "default": "#f5f5f5",
+        "info": "Alternate section backgrounds"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border Color",
+        "default": "#e5e5e5",
+        "info": "Subtle borders and dividers"
+      },
+      {
+        "type": "header",
+        "content": "Text Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_text_dark",
+        "label": "Primary Text",
+        "default": "#1a1a1a",
+        "info": "Headings and primary text"
+      },
+      {
+        "type": "color",
+        "id": "color_text_light",
+        "label": "Secondary Text",
+        "default": "#6b7280",
+        "info": "Body text and descriptions"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_green",
+        "label": "Accent Green",
+        "default": "#4a5d4a",
+        "info": "Nature/botanical accent color"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "default": "cormorant_garamond_n4",
+        "info": "Font for all headings"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_scale",
+        "label": "Heading Font Scale",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "type": "header",
+        "content": "Body Text"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body Font",
+        "default": "inter_n4",
+        "info": "Font for body text"
+      },
+      {
+        "type": "range",
+        "id": "font_body_scale",
+        "label": "Body Font Scale",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo Width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 150,
+        "unit": "px"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Links"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "placeholder": "https://instagram.com/yourbrand"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL",
+        "placeholder": "https://tiktok.com/@yourbrand"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL",
+        "placeholder": "https://facebook.com/yourbrand"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter/X URL",
+        "placeholder": "https://twitter.com/yourbrand"
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Product Settings"
+      },
+      {
+        "type": "text",
+        "id": "product_price",
+        "label": "Product Price Display",
+        "default": "$120.00"
+      },
+      {
+        "type": "text",
+        "id": "product_size",
+        "label": "Product Size",
+        "default": "60 mL / 2 fl. oz"
+      },
+      {
+        "type": "text",
+        "id": "product_supply_duration",
+        "label": "Supply Duration",
+        "default": "60-day supply"
+      }
+    ]
+  },
+  {
+    "name": "SEO & Analytics",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Meta Information"
+      },
+      {
+        "type": "text",
+        "id": "seo_title_suffix",
+        "label": "Title Suffix",
+        "default": "| Relever Skincare",
+        "info": "Appended to page titles"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_default_description",
+        "label": "Default Meta Description",
+        "default": "Discover Relever's luxury anti-aging serum with Vitamin C, marine collagen & resveratrol. Visibly smooth fine lines & restore radiance. $120 | Free shipping.",
+        "info": "Used when page has no description"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart Settings"
+      },
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart Type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_free_shipping",
+        "label": "Show Free Shipping Progress",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free Shipping Threshold",
+        "default": "100",
+        "info": "Amount for free shipping (numbers only)"
+      }
+    ]
+  }
+]

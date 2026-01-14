@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "press-bar": {
+      "type": "press-bar",
+      "settings": {
+        "show_title": true,
+        "title": "As Featured In"
+      }
+    },
+    "three-pillars": {
+      "type": "three-pillars",
+      "settings": {
+        "eyebrow": "The Science",
+        "title": "How Does This Anti-Aging Serum Work?"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Reviews",
+        "title": "What Our Customers Say"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "FAQ",
+        "title": "Frequently Asked Questions"
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "press-bar",
+    "three-pillars",
+    "testimonials",
+    "faq"
+  ]
+}

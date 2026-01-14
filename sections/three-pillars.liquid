@@ -1,0 +1,433 @@
+{%- comment -%}
+  RELEVER THEME - THREE PILLARS SECTION
+  "How Does This Serum Work?" - Target, Defend, Hydrate
+{%- endcomment -%}
+
+<style>
+  .three-pillars {
+    background: var(--color-cream);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .three-pillars__bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .three-pillars__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 1;
+  }
+
+  .three-pillars__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .three-pillars__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .three-pillars__eyebrow::before,
+  .three-pillars__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .three-pillars__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .three-pillars__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(45, 45, 45, 0.75);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .three-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .three-pillars__card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    position: relative;
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+    overflow: hidden;
+  }
+
+  .three-pillars__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--color-primary-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-medium);
+  }
+
+  .three-pillars__card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .three-pillars__card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .three-pillars__card-number {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(201, 162, 39, 0.15);
+    line-height: 1;
+  }
+
+  .three-pillars__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-gold);
+    transition: all var(--transition-medium);
+  }
+
+  .three-pillars__card:hover .three-pillars__icon {
+    background: var(--color-primary-gold);
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .three-pillars__icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .three-pillars__card-label {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    background: rgba(201, 162, 39, 0.1);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .three-pillars__card-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.3;
+  }
+
+  .three-pillars__card-description {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: rgba(45, 45, 45, 0.75);
+  }
+
+  .three-pillars__card-benefits {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(45, 45, 45, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .three-pillars__benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: rgba(45, 45, 45, 0.8);
+    text-align: left;
+  }
+
+  .three-pillars__benefit-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--color-primary-gold);
+  }
+
+  @media (max-width: 1024px) {
+    .three-pillars__grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .three-pillars {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .three-pillars__card {
+      padding: var(--spacing-md);
+    }
+  }
+</style>
+
+<section class="three-pillars section" data-three-pillars>
+  <div class="three-pillars__bg-pattern"></div>
+
+  <div class="three-pillars__inner">
+    <div class="three-pillars__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="three-pillars__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="three-pillars__title fade-up">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="three-pillars__subtitle fade-up">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="three-pillars__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <div class="three-pillars__card fade-up" style="animation-delay: {{ forloop.index | times: 0.15 }}s" {{ block.shopify_attributes }}>
+            <span class="three-pillars__card-number">{{ forloop.index }}</span>
+
+            <div class="three-pillars__icon">
+              {%- case block.settings.icon -%}
+                {%- when 'target' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                {%- when 'droplet' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                {%- when 'sparkle' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path>
+                    <path d="M19 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path>
+                    <path d="M5 17l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L3 19l1.5-.5z"></path>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+              {%- endcase -%}
+            </div>
+
+            <span class="three-pillars__card-label">{{ block.settings.label }}</span>
+            <h3 class="three-pillars__card-title">{{ block.settings.title }}</h3>
+            <p class="three-pillars__card-description">{{ block.settings.description }}</p>
+
+            {%- if block.settings.benefit_1 != blank -%}
+              <div class="three-pillars__card-benefits">
+                {%- if block.settings.benefit_1 != blank -%}
+                  <span class="three-pillars__benefit">
+                    <svg class="three-pillars__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    {{ block.settings.benefit_1 }}
+                  </span>
+                {%- endif -%}
+                {%- if block.settings.benefit_2 != blank -%}
+                  <span class="three-pillars__benefit">
+                    <svg class="three-pillars__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    {{ block.settings.benefit_2 }}
+                  </span>
+                {%- endif -%}
+                {%- if block.settings.benefit_3 != blank -%}
+                  <span class="three-pillars__benefit">
+                    <svg class="three-pillars__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    {{ block.settings.benefit_3 }}
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Three Pillars",
+  "class": "section-three-pillars",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How Does This Anti-Aging Serum Work?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Our three-pillar approach targets the root causes of aging for visible, lasting results."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "target", "label": "Target" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "target"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Pillar 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Target"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A focused blend of vitamins, peptides, and bioactive compounds that smooth fine lines and refine texture."
+        },
+        {
+          "type": "text",
+          "id": "benefit_1",
+          "label": "Benefit 1"
+        },
+        {
+          "type": "text",
+          "id": "benefit_2",
+          "label": "Benefit 2"
+        },
+        {
+          "type": "text",
+          "id": "benefit_3",
+          "label": "Benefit 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Pillars",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "target",
+            "label": "Pillar 1",
+            "title": "Target",
+            "description": "Smooth Fine Lines & Refine Texture. A focused blend of vitamins, peptides, and bioactive compounds works at the cellular level to address visible signs of aging.",
+            "benefit_1": "Smooths fine lines",
+            "benefit_2": "Refines skin texture",
+            "benefit_3": "Evens skin tone"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "label": "Pillar 2",
+            "title": "Defend",
+            "description": "Protect Against Premature Aging. Powerful antioxidants and bioactive ferments help protect against environmental stressors that accelerate aging.",
+            "benefit_1": "Shields from free radicals",
+            "benefit_2": "Prevents oxidative stress",
+            "benefit_3": "Strengthens skin barrier"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "droplet",
+            "label": "Pillar 3",
+            "title": "Hydrate",
+            "description": "Restore Plump, Resilient Skin. Skin-identical emollients and moisture-binding complexes deliver deep, lasting hydration for a more youthful appearance.",
+            "benefit_1": "Deep hydration",
+            "benefit_2": "Plumps fine lines",
+            "benefit_3": "Restores elasticity"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

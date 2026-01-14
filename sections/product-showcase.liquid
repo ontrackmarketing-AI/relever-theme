@@ -1,0 +1,403 @@
+{%- comment -%}
+  RELEVER THEME - PRODUCT SHOWCASE SECTION
+  Split layout with large product image and key benefits
+{%- endcomment -%}
+
+<style>
+  .product-showcase {
+    background: var(--color-cream);
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .product-showcase__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .product-showcase__image-container {
+    position: relative;
+  }
+
+  .product-showcase__image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.15));
+    transition: transform var(--transition-slow);
+  }
+
+  .product-showcase__image:hover {
+    transform: scale(1.02) rotate(1deg);
+  }
+
+  .product-showcase__badges {
+    position: absolute;
+    top: 10%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .product-showcase__badge {
+    background: var(--color-primary-dark);
+    color: var(--color-primary-gold);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: float-badge 3s ease-in-out infinite;
+  }
+
+  .product-showcase__badge:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .product-showcase__badge:nth-child(3) {
+    animation-delay: 1s;
+  }
+
+  @keyframes float-badge {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(10px);
+    }
+  }
+
+  .product-showcase__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .product-showcase__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+  }
+
+  .product-showcase__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+  }
+
+  .product-showcase__description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(45, 45, 45, 0.8);
+  }
+
+  .product-showcase__features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+
+  .product-showcase__feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--spacing-sm);
+    background: white;
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .product-showcase__feature:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-showcase__feature-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-gold);
+    flex-shrink: 0;
+  }
+
+  .product-showcase__feature-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .product-showcase__feature-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .product-showcase__cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+  }
+
+  .product-showcase__price {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-showcase__price-current {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .product-showcase__price-note {
+    font-size: 0.75rem;
+    color: rgba(45, 45, 45, 0.6);
+  }
+
+  @media (max-width: 1024px) {
+    .product-showcase__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .product-showcase__image-container {
+      order: 1;
+    }
+
+    .product-showcase__content {
+      order: 2;
+      text-align: center;
+    }
+
+    .product-showcase__image {
+      max-width: 350px;
+    }
+
+    .product-showcase__badges {
+      display: none;
+    }
+
+    .product-showcase__features {
+      justify-content: center;
+    }
+
+    .product-showcase__cta-group {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-showcase {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .product-showcase__features {
+      grid-template-columns: 1fr;
+    }
+
+    .product-showcase__cta-group {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .product-showcase__cta-group .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<section class="product-showcase section" data-product-showcase>
+  <div class="product-showcase__inner">
+    <div class="product-showcase__image-container fade-up">
+      {%- if section.settings.product_image != blank -%}
+        <img
+          src="{{ section.settings.product_image | image_url: width: 1000 }}"
+          alt="{{ section.settings.product_image.alt | default: 'Relever Age Defying Serum' }}"
+          class="product-showcase__image"
+          loading="lazy"
+          width="500"
+          height="auto"
+        >
+      {%- endif -%}
+
+      <div class="product-showcase__badges">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'badge' -%}
+            <span class="product-showcase__badge">{{ block.settings.text }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="product-showcase__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="product-showcase__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="product-showcase__title fade-up">{{ section.settings.title }}</h2>
+
+      <p class="product-showcase__description fade-up">{{ section.settings.description }}</p>
+
+      <div class="product-showcase__features">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'feature' -%}
+            <div class="product-showcase__feature fade-up" {{ block.shopify_attributes }}>
+              <div class="product-showcase__feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <span class="product-showcase__feature-text">{{ block.settings.text }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="product-showcase__cta-group fade-up">
+        <a href="{{ section.settings.cta_link | default: '/cart/add' }}" class="btn btn--primary btn--large btn--magnetic">
+          {{ section.settings.cta_text }}
+        </a>
+        <div class="product-showcase__price">
+          <span class="product-showcase__price-current">{{ section.settings.price }}</span>
+          <span class="product-showcase__price-note">{{ section.settings.price_note }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "class": "section-product-showcase",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Luxury Anti-Aging"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "A New Standard in Serum"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "The Relever Age Defying Serum is powered by our proprietary blend of Vitamin C, marine collagen, and bioactive ferments—with potent bioidentical actives that speak the language of skin, activating the science of renewal."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$120.00"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Price Note",
+      "default": "60 mL / 60-day supply"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text",
+          "default": "Smooths Fine Lines"
+        }
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "Floating Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge Text",
+          "default": "Best Seller"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": { "text": "Smooths Fine Lines" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Restores Radiance" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Deep Hydration" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Boosts Elasticity" }
+        },
+        {
+          "type": "badge",
+          "settings": { "text": "Vitamin C" }
+        },
+        {
+          "type": "badge",
+          "settings": { "text": "Marine Collagen" }
+        },
+        {
+          "type": "badge",
+          "settings": { "text": "Resveratrol" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,700 @@
+{%- comment -%}
+  RELEVER THEME - TRANSFORMATION STORY SECTION
+  Immersive scroll-driven visual journey showing results over time
+  Replaces repetitive timeline cards with magazine-style editorial
+{%- endcomment -%}
+
+<style>
+  .transformation-story {
+    background: var(--color-primary-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ambient background */
+  .transformation-story__ambient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(201, 162, 39, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .transformation-story__header {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    position: relative;
+    z-index: 2;
+  }
+
+  .transformation-story__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .transformation-story__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .transformation-story__subtitle {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: rgba(232, 228, 220, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Story Stage - Full-width immersive moments */
+  .story-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .story-stage--full {
+    grid-template-columns: 1fr;
+    min-height: 60vh;
+  }
+
+  .story-stage--reverse {
+    direction: rtl;
+  }
+
+  .story-stage--reverse > * {
+    direction: ltr;
+  }
+
+  /* Image Side */
+  .story-stage__image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-stage__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-stage__image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.05) 100%);
+    color: var(--color-primary-gold);
+  }
+
+  .story-stage__image-placeholder svg {
+    width: 100px;
+    height: 100px;
+    opacity: 0.3;
+  }
+
+  .story-stage__image-placeholder span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  /* Full-width image with text overlay */
+  .story-stage--full .story-stage__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .story-stage--full .story-stage__image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.6) 50%, rgba(26, 26, 26, 0.4) 100%);
+  }
+
+  /* Content Side */
+  .story-stage__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    position: relative;
+    z-index: 2;
+  }
+
+  .story-stage--full .story-stage__content {
+    max-width: 600px;
+    padding: var(--spacing-2xl);
+  }
+
+  .story-stage__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    background: rgba(201, 162, 39, 0.15);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-md);
+    width: fit-content;
+  }
+
+  .story-stage__time svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .story-stage__heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .story-stage__text {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: rgba(232, 228, 220, 0.8);
+    max-width: 480px;
+  }
+
+  .story-stage__benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: var(--spacing-lg);
+  }
+
+  .story-stage__benefit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: rgba(232, 228, 220, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+  }
+
+  .story-stage__benefit svg {
+    width: 14px;
+    height: 14px;
+    color: var(--color-primary-gold);
+  }
+
+  /* Divider between stages */
+  .story-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    position: relative;
+  }
+
+  .story-divider__line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--color-primary-gold), transparent);
+  }
+
+  .story-divider__icon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-dark);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 50%;
+    color: var(--color-primary-gold);
+  }
+
+  .story-divider__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Stats Section */
+  .transformation-story__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    position: relative;
+    z-index: 2;
+  }
+
+  .transformation-story__stat {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+  }
+
+  .transformation-story__stat:hover {
+    background: rgba(201, 162, 39, 0.08);
+    border-color: rgba(201, 162, 39, 0.2);
+    transform: translateY(-4px);
+  }
+
+  .transformation-story__stat-number {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--color-primary-gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .transformation-story__stat-label {
+    font-size: 0.875rem;
+    color: rgba(232, 228, 220, 0.7);
+    line-height: 1.4;
+  }
+
+  /* Disclaimer */
+  .transformation-story__disclaimer {
+    text-align: center;
+    padding: 0 var(--spacing-md) var(--spacing-2xl);
+    font-size: 0.75rem;
+    color: rgba(232, 228, 220, 0.4);
+    font-style: italic;
+  }
+
+  @media (max-width: 1024px) {
+    .story-stage {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .story-stage--reverse {
+      direction: ltr;
+    }
+
+    .story-stage__image {
+      height: 50vh;
+      min-height: 300px;
+    }
+
+    .story-stage--full .story-stage__image {
+      position: relative;
+      height: 40vh;
+    }
+
+    .story-stage--full .story-stage__image::after {
+      background: linear-gradient(to bottom, rgba(26, 26, 26, 0.3) 0%, rgba(26, 26, 26, 0.9) 100%);
+    }
+
+    .story-stage__content {
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .story-stage--full .story-stage__content {
+      max-width: 100%;
+    }
+
+    .transformation-story__stats {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .transformation-story__header {
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .story-stage__image {
+      height: 40vh;
+      min-height: 250px;
+    }
+
+    .story-stage__heading {
+      font-size: 1.5rem;
+    }
+
+    .story-stage__text {
+      font-size: 1rem;
+    }
+
+    .transformation-story__stat-number {
+      font-size: 2.5rem;
+    }
+
+    .story-divider {
+      padding: var(--spacing-md);
+    }
+
+    .story-divider__line {
+      height: 50px;
+    }
+  }
+</style>
+
+<section class="transformation-story section" data-transformation-story>
+  <div class="transformation-story__ambient"></div>
+
+  <div class="transformation-story__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="transformation-story__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+
+    <h2 class="transformation-story__title fade-up">{{ section.settings.title }}</h2>
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="transformation-story__subtitle fade-up">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- assign stage_index = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'stage' -%}
+      {%- assign stage_index = stage_index | plus: 1 -%}
+      {%- assign is_reverse = stage_index | modulo: 2 | equals: 0 -%}
+      {%- assign is_full = block.settings.layout == 'full' -%}
+
+      {%- if stage_index > 1 -%}
+        <div class="story-divider">
+          <div class="story-divider__line"></div>
+          <div class="story-divider__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="story-stage{% if is_full %} story-stage--full{% elsif is_reverse %} story-stage--reverse{% endif %} fade-up" {{ block.shopify_attributes }}>
+        <div class="story-stage__image">
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 1400 }}"
+              alt="{{ block.settings.title }}"
+              loading="lazy"
+              width="1400"
+              height="900"
+            >
+          {%- else -%}
+            <div class="story-stage__image-placeholder">
+              {%- case block.settings.icon -%}
+                {%- when 'sparkle' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path>
+                    <path d="M19 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path>
+                  </svg>
+                {%- when 'sun' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                  </svg>
+                {%- when 'award' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+              {%- endcase -%}
+              <span>{{ block.settings.time }} photo</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="story-stage__content">
+          <span class="story-stage__time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{ block.settings.time }}
+          </span>
+          <h3 class="story-stage__heading">{{ block.settings.title }}</h3>
+          <p class="story-stage__text">{{ block.settings.description }}</p>
+
+          {%- if block.settings.benefit_1 != blank -%}
+            <div class="story-stage__benefits">
+              {%- if block.settings.benefit_1 != blank -%}
+                <span class="story-stage__benefit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ block.settings.benefit_1 }}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.benefit_2 != blank -%}
+                <span class="story-stage__benefit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ block.settings.benefit_2 }}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if section.settings.show_stats -%}
+    <div class="transformation-story__stats">
+      {%- if section.settings.stat_1_number != blank -%}
+        <div class="transformation-story__stat fade-up">
+          <span class="transformation-story__stat-number">{{ section.settings.stat_1_number }}</span>
+          <span class="transformation-story__stat-label">{{ section.settings.stat_1_label }}</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.stat_2_number != blank -%}
+        <div class="transformation-story__stat fade-up">
+          <span class="transformation-story__stat-number">{{ section.settings.stat_2_number }}</span>
+          <span class="transformation-story__stat-label">{{ section.settings.stat_2_label }}</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.stat_3_number != blank -%}
+        <div class="transformation-story__stat fade-up">
+          <span class="transformation-story__stat-number">{{ section.settings.stat_3_number }}</span>
+          <span class="transformation-story__stat-label">{{ section.settings.stat_3_label }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.disclaimer != blank -%}
+    <p class="transformation-story__disclaimer fade-up">{{ section.settings.disclaimer }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Transformation Story",
+  "class": "section-transformation-story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Your Journey"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Real Results Over Time"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Experience visible transformation with consistent use of our Age Defying Serum."
+    },
+    {
+      "type": "header",
+      "content": "Statistics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Statistics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 Number",
+      "default": "93%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "reported smoother skin"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 Number",
+      "default": "87%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "saw improved radiance"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 Number",
+      "default": "4 weeks"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 Label",
+      "default": "to visible transformation"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer Text",
+      "default": "*Results may vary. Based on clinical trials and customer feedback."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Journey Stage",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Stage Image",
+          "info": "Recommended: 1400x900px lifestyle photo showing skin at this stage"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Placeholder Icon (used if no image)",
+          "options": [
+            { "value": "sparkle", "label": "Sparkle (Day 1)" },
+            { "value": "sun", "label": "Sun (Progress)" },
+            { "value": "award", "label": "Award (Results)" }
+          ],
+          "default": "sparkle"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Layout Style",
+          "options": [
+            { "value": "split", "label": "Split (50/50)" },
+            { "value": "full", "label": "Full Width with Overlay" }
+          ],
+          "default": "split"
+        },
+        {
+          "type": "text",
+          "id": "time",
+          "label": "Time Period",
+          "default": "Day 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Your Journey Begins"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "From the very first application, your skin drinks in the nourishing formula. Instant hydration and a subtle glow signal the beginning of your transformation."
+        },
+        {
+          "type": "text",
+          "id": "benefit_1",
+          "label": "Benefit 1"
+        },
+        {
+          "type": "text",
+          "id": "benefit_2",
+          "label": "Benefit 2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Transformation Story",
+      "blocks": [
+        {
+          "type": "stage",
+          "settings": {
+            "icon": "sparkle",
+            "layout": "split",
+            "time": "Day 1",
+            "title": "Your Journey Begins",
+            "description": "From the very first application, your skin drinks in the nourishing formula. Feel instant hydration as the lightweight serum absorbs completely, leaving a subtle glow.",
+            "benefit_1": "Instant hydration",
+            "benefit_2": "Lightweight feel"
+          }
+        },
+        {
+          "type": "stage",
+          "settings": {
+            "icon": "sun",
+            "layout": "split",
+            "time": "Week 1-2",
+            "title": "Visible Radiance Emerges",
+            "description": "As active ingredients begin working at the cellular level, you'll notice a new luminosity. Skin texture refines and that healthy glow becomes your everyday look.",
+            "benefit_1": "Improved radiance",
+            "benefit_2": "Refined texture"
+          }
+        },
+        {
+          "type": "stage",
+          "settings": {
+            "icon": "award",
+            "layout": "full",
+            "time": "Week 4+",
+            "title": "Transformation Revealed",
+            "description": "This is your skin at its best. Fine lines appear softer, skin feels firmer, and that radiant confidence shines through. This is the power of consistent care.",
+            "benefit_1": "Softer fine lines",
+            "benefit_2": "Firmer, resilient skin"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

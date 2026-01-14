@@ -1,0 +1,187 @@
+{%- comment -%}
+  RELEVER THEME - MAIN PAGE SECTION
+  Generic page content section
+{%- endcomment -%}
+
+<style>
+  .main-page {
+    background: var(--color-cream);
+    padding: var(--spacing-xl) 0 var(--spacing-2xl);
+  }
+
+  .main-page__inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .main-page__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .main-page__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .main-page__content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(45, 45, 45, 0.85);
+  }
+
+  .main-page__content h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--color-text-dark);
+    margin: var(--spacing-lg) 0 var(--spacing-sm);
+  }
+
+  .main-page__content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin: var(--spacing-md) 0 var(--spacing-xs);
+  }
+
+  .main-page__content p {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .main-page__content ul,
+  .main-page__content ol {
+    margin: var(--spacing-sm) 0;
+    padding-left: var(--spacing-md);
+  }
+
+  .main-page__content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .main-page__content a {
+    color: var(--color-primary-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .main-page__content a:hover {
+    text-decoration: none;
+  }
+
+  .main-page__content blockquote {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-md);
+    background: white;
+    border-left: 4px solid var(--color-primary-gold);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-style: italic;
+  }
+
+  .main-page__content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    margin: var(--spacing-md) 0;
+  }
+
+  /* Contact Form Styles */
+  .main-page__form {
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-top: var(--spacing-lg);
+  }
+
+  .main-page__form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .main-page__form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .main-page__form-input,
+  .main-page__form-textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid rgba(45, 45, 45, 0.2);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+  }
+
+  .main-page__form-input:focus,
+  .main-page__form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-gold);
+  }
+
+  .main-page__form-textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  .main-page__form-submit {
+    width: 100%;
+  }
+</style>
+
+<section class="main-page section">
+  <div class="main-page__inner">
+    <div class="main-page__header">
+      <h1 class="main-page__title">{{ page.title }}</h1>
+    </div>
+
+    <div class="main-page__content">
+      {{ page.content }}
+    </div>
+
+    {%- if template.suffix == 'contact' or page.handle == 'contact' -%}
+      <div class="main-page__form">
+        {%- form 'contact' -%}
+          {%- if form.posted_successfully? -%}
+            <p style="color: #4CAF50; margin-bottom: var(--spacing-md);">Thank you for your message. We'll get back to you soon!</p>
+          {%- endif -%}
+
+          <div class="main-page__form-group">
+            <label class="main-page__form-label" for="contact-name">Name</label>
+            <input type="text" id="contact-name" name="contact[name]" class="main-page__form-input" required>
+          </div>
+
+          <div class="main-page__form-group">
+            <label class="main-page__form-label" for="contact-email">Email</label>
+            <input type="email" id="contact-email" name="contact[email]" class="main-page__form-input" required>
+          </div>
+
+          <div class="main-page__form-group">
+            <label class="main-page__form-label" for="contact-message">Message</label>
+            <textarea id="contact-message" name="contact[body]" class="main-page__form-textarea" required></textarea>
+          </div>
+
+          <button type="submit" class="main-page__form-submit btn btn--primary btn--large">
+            Send Message
+          </button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Page",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,318 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_announcement": true,
+        "text": "90-Day Money-Back Guarantee — See Results or Pay Nothing",
+        "show_close": true
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "text": "Visibly Smoother in 14 Days"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "text": "Brighter, More Even Tone"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "text": "48-Hour Moisture Lock"
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3"],
+      "settings": {
+        "badge_text": "Triple-Action Anti-Aging",
+        "title": "For Skin That's Seen It All",
+        "title_highlight": "The Serum That Finally Delivers",
+        "subtitle": "If you've tried premium serums before and felt disappointed, you're not alone. Relever combines three proven anti-aging actives—Vitamin C, Marine Collagen, and Resveratrol—in one powerful formula. See the difference in 2 weeks, or get a full refund.",
+        "cta_text": "Try Risk-Free",
+        "price": "$120.00",
+        "show_benefits": true
+      }
+    },
+    "trust-strip": {
+      "type": "trust-strip",
+      "blocks": {
+        "metric-1": {
+          "type": "press",
+          "settings": { "name": "10,000+ Women" }
+        },
+        "metric-2": {
+          "type": "press",
+          "settings": { "name": "4.8/5 Rating" }
+        },
+        "metric-3": {
+          "type": "press",
+          "settings": { "name": "90-Day Guarantee" }
+        }
+      },
+      "block_order": ["metric-1", "metric-2", "metric-3"],
+      "settings": {
+        "show_logos": true,
+        "logos_label": "Trusted By",
+        "show_stat": true,
+        "stat_number": "93%",
+        "stat_text": "saw smoother skin in 4 weeks",
+        "show_badge": true,
+        "badge_text": "Formulated by Cosmetic Chemists"
+      }
+    },
+    "product-showcase": {
+      "type": "product-showcase",
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": { "text": "15% Vitamin C — Brightens & evens skin tone" }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": { "text": "Marine Collagen — Firms & plumps fine lines" }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": { "text": "5% Resveratrol — Defends against environmental damage" }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": { "text": "Bioactive Ferments — Enhances absorption" }
+        },
+        "badge-1": {
+          "type": "badge",
+          "settings": { "text": "Vitamin C" }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": { "text": "Marine Collagen" }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": { "text": "Resveratrol" }
+        }
+      },
+      "block_order": ["feature-1", "feature-2", "feature-3", "feature-4", "badge-1", "badge-2", "badge-3"],
+      "settings": {
+        "eyebrow": "The Triple-Action Formula",
+        "title": "Why Use Three Serums When One Does It All?",
+        "description": "Most anti-aging serums focus on one hero ingredient. Relever combines three—Vitamin C to brighten, Marine Collagen to firm, and Resveratrol to protect—in clinical concentrations. One bottle. One step. Complete anti-aging care.",
+        "cta_text": "Try Risk-Free — $120",
+        "price": "$120.00",
+        "price_note": "Just $2/day for complete anti-aging care"
+      }
+    },
+    "science-results": {
+      "type": "science-results",
+      "blocks": {
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "target",
+            "title": "Target",
+            "description": "Vitamin C at 15% concentration directly addresses hyperpigmentation, uneven tone, and dullness at the cellular level. Most serums use 5-10%—we use the clinical dose."
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Defend",
+            "description": "Resveratrol is the same antioxidant found in red wine that gives grapes their age-defying properties. It neutralizes free radicals before they can cause fine lines."
+          }
+        },
+        "pillar-3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "restore",
+            "title": "Restore",
+            "description": "Marine Collagen peptides signal your skin to produce more of its own collagen—the protein responsible for firmness and bounce."
+          }
+        }
+      },
+      "block_order": ["pillar-1", "pillar-2", "pillar-3"],
+      "settings": {
+        "eyebrow": "The Science",
+        "title": "Three Pillars of Visible Results",
+        "subtitle": "Each ingredient targets a different cause of aging. Together, they deliver complete skin renewal.",
+        "show_timeline": true,
+        "stage_1_time": "Day 1",
+        "stage_1_result": "Instant hydration and smoother texture",
+        "stage_2_time": "Week 2",
+        "stage_2_result": "Visible improvement in radiance and glow",
+        "stage_3_time": "Week 4",
+        "stage_3_result": "Noticeable reduction in fine lines",
+        "stage_4_time": "Week 8",
+        "stage_4_result": "Firmer, more resilient skin",
+        "show_stats": true,
+        "stat_1_number": "93%",
+        "stat_1_label": "Smoother Skin",
+        "stat_2_number": "87%",
+        "stat_2_label": "More Radiant",
+        "stat_3_number": "4 weeks",
+        "stat_3_label": "To Transform"
+      }
+    },
+    "social-proof": {
+      "type": "social-proof",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I'm 52 and have tried everything—SkinCeuticals, Drunk Elephant, La Mer. Nothing worked like Relever. After 3 weeks, my husband asked if I'd gotten Botox. I hadn't—it's just this serum.",
+            "name": "Margaret T., 52 | Chicago, IL",
+            "badge": "Using Relever for 4 months",
+            "verified": true
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I was skeptical of the 90-day guarantee—figured there'd be a catch. There wasn't. By week 4, the lines between my eyebrows were noticeably softer. Now I'm a believer.",
+            "name": "Diana L., 47 | Austin, TX",
+            "badge": "Using Relever for 6 months",
+            "verified": true
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The lines around my eyes were making me look tired even when I wasn't. After 6 weeks with Relever, I look like I actually slept. My daughter asked what I was doing differently.",
+            "name": "Rachel S., 44 | Denver, CO",
+            "badge": "Using Relever for 3 months",
+            "verified": true
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3"],
+      "settings": {
+        "eyebrow": "Real Results",
+        "title": "Real Results from Real Women",
+        "show_comparison": true,
+        "show_summary": true,
+        "customer_count": "10,000+",
+        "summary_text": "women who've made the switch"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq-1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is Relever really worth $120?",
+            "answer": "<p>At $2/day for a 60-day supply, Relever costs less than a daily coffee. Compare that to $182 for SkinCeuticals C E Ferulic (30mL) or $350 for Augustinus Bader. And with our 90-day guarantee, you can try it risk-free.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is Relever different from other Vitamin C serums?",
+            "answer": "<p>Most Vitamin C serums contain one active ingredient at varying concentrations. Relever combines three clinically-proven actives—Vitamin C, Marine Collagen, and Resveratrol—in one formula. It's three serums in one bottle.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if it doesn't work for me?",
+            "answer": "<p>We offer a 90-day money-back guarantee—no questions asked. If you don't see visible results, email us and we'll refund your purchase. We've processed less than 3% returns because most people see results.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "When will I see results?",
+            "answer": "<p>Most customers report softer, more hydrated skin within 24-48 hours. Visible improvement in radiance typically appears by week 2. For fine lines and firmness, expect 4-8 weeks of consistent use.</p>"
+          }
+        },
+        "faq-5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it safe for sensitive skin?",
+            "answer": "<p>Yes. Our formula uses stabilized Vitamin C (less irritating than L-ascorbic acid) and bioidentical actives that work with your skin, not against it. We recommend a patch test for extremely sensitive skin.</p>"
+          }
+        },
+        "faq-6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use this with retinol?",
+            "answer": "<p>Yes! Use Relever in the morning and your retinol at night. The Vitamin C in Relever complements retinol's effects—brightening by day while retinol renews by night.</p>"
+          }
+        }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3", "faq-4", "faq-5", "faq-6"],
+      "settings": {
+        "eyebrow": "FAQ",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Everything you need to know about trying Relever risk-free.",
+        "show_cta": true,
+        "cta_text": "Still have questions?",
+        "cta_button": "Contact Us"
+      }
+    },
+    "final-cta": {
+      "type": "final-cta",
+      "blocks": {
+        "trust-1": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "shipping",
+            "text": "Free Shipping"
+          }
+        },
+        "trust-2": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "guarantee",
+            "text": "90-Day Guarantee"
+          }
+        },
+        "trust-3": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "cruelty_free",
+            "text": "Cruelty-Free"
+          }
+        },
+        "trust-4": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Checkout"
+          }
+        }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3", "trust-4"],
+      "settings": {
+        "eyebrow": "Risk-Free Trial",
+        "title": "Ready to See the",
+        "title_highlight": "Difference?",
+        "description": "Join 10,000+ women who've made the switch to Relever. Try our triple-action formula for 90 days. If you don't see visible improvement in fine lines, radiance, and hydration—we'll refund every penny. No questions asked.",
+        "price": "$120.00",
+        "price_note": "60 mL / 60-day supply",
+        "cta_text": "Start Your 90-Day Trial — $120",
+        "show_guarantee": true,
+        "guarantee_title": "90-Day Results Guarantee",
+        "guarantee_text": "We're so confident in Relever, we guarantee visible results in 90 days or your money back. No fine print. No hassle."
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "hero",
+    "trust-strip",
+    "product-showcase",
+    "science-results",
+    "social-proof",
+    "faq",
+    "final-cta"
+  ]
+}

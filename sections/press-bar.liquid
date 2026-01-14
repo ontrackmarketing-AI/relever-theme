@@ -1,0 +1,228 @@
+{%- comment -%}
+  RELEVER THEME - PRESS BAR SECTION
+  Infinite scrolling marquee of press logos
+{%- endcomment -%}
+
+<style>
+  .press-bar {
+    background: var(--color-cream);
+    padding: var(--spacing-md) 0;
+    overflow: hidden;
+  }
+
+  .press-bar__title {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(45, 45, 45, 0.6);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .press-bar__marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--spacing-xl);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .press-bar__track {
+    display: flex;
+    gap: var(--spacing-xl);
+    animation: marquee 30s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .press-bar__marquee:hover .press-bar__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .press-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 180px;
+    padding: var(--spacing-sm);
+    transition: transform var(--transition-fast);
+  }
+
+  .press-bar__item:hover {
+    transform: scale(1.05);
+  }
+
+  .press-bar__logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+    opacity: 0.7;
+    transition: opacity var(--transition-fast), color var(--transition-fast);
+  }
+
+  .press-bar__item:hover .press-bar__logo {
+    opacity: 1;
+    color: var(--color-primary-gold);
+  }
+
+  .press-bar__quote {
+    font-size: 0.75rem;
+    font-style: italic;
+    color: rgba(45, 45, 45, 0.6);
+    text-align: center;
+    max-width: 200px;
+    line-height: 1.4;
+  }
+
+  /* Alternative: Static grid for fewer items */
+  .press-bar--static .press-bar__track {
+    animation: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .press-bar__track {
+      gap: var(--spacing-lg);
+    }
+
+    .press-bar__item {
+      min-width: 140px;
+    }
+
+    .press-bar__logo {
+      font-size: 1rem;
+    }
+
+    .press-bar__quote {
+      font-size: 0.6875rem;
+    }
+  }
+</style>
+
+<section class="press-bar section--no-padding fade-up" data-press-bar>
+  {%- if section.settings.show_title -%}
+    <p class="press-bar__title">{{ section.settings.title }}</p>
+  {%- endif -%}
+
+  <div class="press-bar__marquee">
+    <div class="press-bar__track">
+      {%- for block in section.blocks -%}
+        <div class="press-bar__item" {{ block.shopify_attributes }}>
+          <span class="press-bar__logo">{{ block.settings.publication }}</span>
+          {%- if block.settings.quote != blank -%}
+            <span class="press-bar__quote">"{{ block.settings.quote }}"</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <!-- Duplicate for seamless loop -->
+    <div class="press-bar__track" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        <div class="press-bar__item">
+          <span class="press-bar__logo">{{ block.settings.publication }}</span>
+          {%- if block.settings.quote != blank -%}
+            <span class="press-bar__quote">"{{ block.settings.quote }}"</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Press Bar",
+  "class": "section-press-bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "As Featured In"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "press_item",
+      "name": "Press Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "publication",
+          "label": "Publication Name",
+          "default": "VOGUE"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Quote (optional)",
+          "default": "Best Anti-Aging Serum"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press Bar",
+      "blocks": [
+        {
+          "type": "press_item",
+          "settings": {
+            "publication": "VOGUE",
+            "quote": "Best Doctor-Formulated Serum"
+          }
+        },
+        {
+          "type": "press_item",
+          "settings": {
+            "publication": "ALLURE",
+            "quote": "For Impossibly Plump Skin"
+          }
+        },
+        {
+          "type": "press_item",
+          "settings": {
+            "publication": "ELLE",
+            "quote": "Tighter, Brighter, Firmer"
+          }
+        },
+        {
+          "type": "press_item",
+          "settings": {
+            "publication": "HARPER'S BAZAAR",
+            "quote": "Best Peptide Serum"
+          }
+        },
+        {
+          "type": "press_item",
+          "settings": {
+            "publication": "WWD",
+            "quote": "Most Iconic Serums"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0">
+
+  <title>
+    {%- if page_title -%}
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} {{ settings.seo_title_suffix }}{% endunless -%}
+    {%- else -%}
+      {{ shop.name }}
+    {%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- else -%}
+    <meta name="description" content="{{ settings.seo_default_description | escape }}">
+  {%- endif -%}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+
+  <!-- CSS Variables & Base Styles -->
+  <style>
+    :root {
+      /* Colors - Lighter/Minimal Theme */
+      --color-primary-dark: {{ settings.color_primary_dark }};
+      --color-primary-gold: {{ settings.color_primary_gold }};
+      --color-cream: {{ settings.color_cream }};
+      --color-surface: {{ settings.color_surface | default: '#fafafa' }};
+      --color-surface-alt: {{ settings.color_surface_alt | default: '#f5f5f5' }};
+      --color-border: {{ settings.color_border | default: '#e5e5e5' }};
+      --color-text-light: {{ settings.color_text_light }};
+      --color-text-dark: {{ settings.color_text_dark }};
+      --color-accent-green: {{ settings.color_accent_green }};
+
+      /* Typography */
+      --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+      --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+      --font-accent: 'Italiana', serif;
+      --font-heading-weight: {{ settings.font_heading.weight }};
+      --font-body-weight: {{ settings.font_body.weight }};
+      --font-heading-scale: {{ settings.font_heading_scale | divided_by: 100.0 }};
+      --font-body-scale: {{ settings.font_body_scale | divided_by: 100.0 }};
+
+      /* Spacing */
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 2rem;
+      --spacing-lg: 4rem;
+      --spacing-xl: 6rem;
+      --spacing-2xl: 8rem;
+
+      /* Layout */
+      --container-max-width: 1400px;
+      --header-height: 80px;
+      --header-height-mobile: 60px;
+
+      /* Transitions */
+      --transition-fast: 0.2s ease;
+      --transition-base: 0.3s ease;
+      --transition-slow: 0.5s ease;
+      --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+      --shadow-gold: 0 4px 20px rgba(201, 162, 39, 0.3);
+
+      /* Border Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  {% for section in content_for_header %}
+    {{ section }}
+  {% endfor %}
+
+  {{ content_for_header }}
+
+  <!-- GSAP for Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "{{ shop.name }}",
+      "url": "{{ shop.url }}",
+      "logo": "{% if settings.logo %}{{ settings.logo | image_url: width: 500 }}{% endif %}",
+      "sameAs": [
+        "{{ settings.social_instagram }}",
+        "{{ settings.social_tiktok }}",
+        "{{ settings.social_facebook }}",
+        "{{ settings.social_twitter }}"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@relever.com",
+        "contactType": "customer service"
+      }
+    }
+  </script>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:site_name" content="{{ shop.name }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ page_description | default: settings.seo_default_description | escape }}">
+  {%- if page_image -%}
+    <meta property="og:image" content="http:{{ page_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {%- endif -%}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description | default: settings.seo_default_description | escape }}">
+</head>
+
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+  <a class="skip-to-content-link visually-hidden" href="#MainContent">
+    {{ 'accessibility.skip_to_content' | t }}
+  </a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__overlay"></div>
+    <div class="cart-drawer__content">
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title">Your Cart</h2>
+        <button class="cart-drawer__close" aria-label="Close cart">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-drawer__body">
+        <!-- Cart items populated via JS -->
+      </div>
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>Subtotal</span>
+          <span class="cart-drawer__subtotal-price"></span>
+        </div>
+        <a href="/checkout" class="btn btn--primary btn--full">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  {{ 'main.js' | asset_url | script_tag }}
+  {{ 'animations.js' | asset_url | script_tag }}
+
+  <script>
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Register GSAP ScrollTrigger
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initialize animations after a small delay to ensure all elements are rendered
+        setTimeout(function() {
+          if (typeof initAnimations === 'function') {
+            initAnimations();
+          }
+        }, 100);
+      }
+    });
+  </script>
+</body>
+</html>

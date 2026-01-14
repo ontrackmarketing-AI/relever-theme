@@ -1,0 +1,498 @@
+{%- comment -%}
+  RELEVER THEME - FINAL CTA SECTION
+  Strong conversion section with floating product and trust badges
+{%- endcomment -%}
+
+<style>
+  .final-cta {
+    background: var(--color-primary-dark);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    background: radial-gradient(ellipse at center, rgba(201, 162, 39, 0.3) 0%, transparent 60%);
+  }
+
+  .final-cta__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .final-cta__product {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .final-cta__product-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.25) 0%, transparent 70%);
+    border-radius: var(--radius-full);
+    filter: blur(40px);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 0.9; }
+  }
+
+  .final-cta__product-image {
+    position: relative;
+    z-index: 1;
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.4));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  .final-cta__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .final-cta__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+  }
+
+  .final-cta__eyebrow svg {
+    width: 16px;
+    height: 16px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .final-cta__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+  }
+
+  .final-cta__title-highlight {
+    color: var(--color-primary-gold);
+    font-style: italic;
+  }
+
+  .final-cta__description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(232, 228, 220, 0.8);
+    max-width: 480px;
+  }
+
+  .final-cta__purchase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+  }
+
+  .final-cta__price {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .final-cta__price-current {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    line-height: 1;
+  }
+
+  .final-cta__price-note {
+    font-size: 0.75rem;
+    color: rgba(232, 228, 220, 0.6);
+    margin-top: 0.25rem;
+  }
+
+  .final-cta__button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .final-cta__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: rgba(232, 228, 220, 0.7);
+  }
+
+  .final-cta__trust-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-primary-gold);
+  }
+
+  .final-cta__guarantee {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .final-cta__guarantee-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--color-primary-gold);
+  }
+
+  .final-cta__guarantee-text {
+    font-size: 0.875rem;
+    color: rgba(232, 228, 220, 0.85);
+  }
+
+  .final-cta__guarantee-text strong {
+    color: var(--color-primary-gold);
+    display: block;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1024px) {
+    .final-cta__content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: var(--spacing-lg);
+    }
+
+    .final-cta__product {
+      order: 1;
+    }
+
+    .final-cta__text {
+      order: 2;
+      align-items: center;
+    }
+
+    .final-cta__description {
+      max-width: 100%;
+    }
+
+    .final-cta__purchase {
+      justify-content: center;
+    }
+
+    .final-cta__trust {
+      justify-content: center;
+    }
+
+    .final-cta__product-image {
+      max-width: 250px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .final-cta {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .final-cta__purchase {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .final-cta__button {
+      width: 100%;
+    }
+
+    .final-cta__trust {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<section class="final-cta section" data-final-cta>
+  <div class="final-cta__bg"></div>
+
+  <div class="final-cta__inner">
+    <div class="final-cta__content">
+      <div class="final-cta__product fade-up">
+        <div class="final-cta__product-glow"></div>
+        {%- if section.settings.product_image != blank -%}
+          <img
+            src="{{ section.settings.product_image | image_url: width: 600 }}"
+            alt="{{ section.settings.product_image.alt | default: 'Relever Age Defying Serum' }}"
+            class="final-cta__product-image"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="final-cta__text">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="final-cta__eyebrow fade-up">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+            </svg>
+            {{ section.settings.eyebrow }}
+          </span>
+        {%- endif -%}
+
+        <h2 class="final-cta__title fade-up">
+          {{ section.settings.title }}
+          {%- if section.settings.title_highlight != blank -%}
+            <span class="final-cta__title-highlight">{{ section.settings.title_highlight }}</span>
+          {%- endif -%}
+        </h2>
+
+        <p class="final-cta__description fade-up">{{ section.settings.description }}</p>
+
+        <div class="final-cta__purchase fade-up">
+          <div class="final-cta__price">
+            <span class="final-cta__price-current">{{ section.settings.price }}</span>
+            <span class="final-cta__price-note">{{ section.settings.price_note }}</span>
+          </div>
+          <a href="{{ section.settings.cta_link | default: '/cart/add' }}" class="final-cta__button btn btn--primary btn--large btn--magnetic">
+            {{ section.settings.cta_text }}
+          </a>
+        </div>
+
+        <div class="final-cta__trust fade-up">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust_badge' -%}
+              <span class="final-cta__trust-item" {{ block.shopify_attributes }}>
+                <svg class="final-cta__trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  {%- case block.settings.icon -%}
+                    {%- when 'shipping' -%}
+                      <rect x="1" y="3" width="15" height="13"></rect>
+                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                      <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                      <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    {%- when 'guarantee' -%}
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    {%- when 'cruelty_free' -%}
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    {%- when 'secure' -%}
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    {%- else -%}
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                  {%- endcase -%}
+                </svg>
+                {{ block.settings.text }}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.show_guarantee -%}
+          <div class="final-cta__guarantee fade-up">
+            <svg class="final-cta__guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span class="final-cta__guarantee-text">
+              <strong>{{ section.settings.guarantee_title }}</strong>
+              {{ section.settings.guarantee_text }}
+            </span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "class": "section-final-cta",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Risk-Free Trial"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ready to See the"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Title Highlight (Italic)",
+      "default": "Difference?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join 10,000+ women who've made the switch to Relever. Try our triple-action formula for 90 days. If you don't see visible improvement in fine lines, radiance, and hydration—we'll refund every penny. No questions asked."
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$120.00"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Price Note",
+      "default": "60 mL / 60-day supply"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Start Your 90-Day Trial"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Guarantee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guarantee",
+      "label": "Show Guarantee Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "guarantee_title",
+      "label": "Guarantee Title",
+      "default": "90-Day Results Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee Text",
+      "default": "We're so confident in Relever, we guarantee visible results in 90 days or your money back. No fine print. No hassle."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_badge",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "guarantee", "label": "Guarantee" },
+            { "value": "cruelty_free", "label": "Cruelty Free" },
+            { "value": "secure", "label": "Secure" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Final CTA",
+      "blocks": [
+        {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "shipping",
+            "text": "Free Shipping"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "guarantee",
+            "text": "90-Day Guarantee"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "cruelty_free",
+            "text": "Cruelty-Free"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Checkout"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

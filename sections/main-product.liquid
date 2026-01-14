@@ -1,0 +1,421 @@
+{%- comment -%}
+  RELEVER THEME - MAIN PRODUCT SECTION
+  Product page layout with image gallery and details
+{%- endcomment -%}
+
+<style>
+  .main-product {
+    background: var(--color-cream);
+    padding: var(--spacing-xl) 0 var(--spacing-2xl);
+  }
+
+  .main-product__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .main-product__gallery {
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-md));
+  }
+
+  .main-product__image-main {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    background: white;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .main-product__image-main img {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .main-product__thumbnails {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .main-product__thumbnail {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    background: white;
+    padding: var(--spacing-xs);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color var(--transition-fast);
+  }
+
+  .main-product__thumbnail.is-active,
+  .main-product__thumbnail:hover {
+    border-color: var(--color-primary-gold);
+  }
+
+  .main-product__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .main-product__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .main-product__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201, 162, 39, 0.15);
+    color: var(--color-primary-gold);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+
+  .main-product__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+  }
+
+  .main-product__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .main-product__stars {
+    display: flex;
+    gap: 0.125rem;
+  }
+
+  .main-product__stars svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-gold);
+  }
+
+  .main-product__rating-text {
+    font-size: 0.875rem;
+    color: rgba(45, 45, 45, 0.7);
+  }
+
+  .main-product__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+  }
+
+  .main-product__price-current {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .main-product__price-compare {
+    font-size: 1.125rem;
+    color: rgba(45, 45, 45, 0.5);
+    text-decoration: line-through;
+  }
+
+  .main-product__description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(45, 45, 45, 0.8);
+  }
+
+  .main-product__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .main-product__feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-dark);
+    background: white;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-full);
+  }
+
+  .main-product__feature svg {
+    width: 14px;
+    height: 14px;
+    color: var(--color-primary-gold);
+  }
+
+  .main-product__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(45, 45, 45, 0.1);
+  }
+
+  .main-product__quantity {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .main-product__quantity-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .main-product__quantity-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(45, 45, 45, 0.2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .main-product__quantity-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--color-text-dark);
+    transition: background var(--transition-fast);
+  }
+
+  .main-product__quantity-btn:hover {
+    background: rgba(45, 45, 45, 0.05);
+  }
+
+  .main-product__quantity-input {
+    width: 60px;
+    height: 44px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid rgba(45, 45, 45, 0.2);
+    border-right: 1px solid rgba(45, 45, 45, 0.2);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .main-product__add-btn {
+    width: 100%;
+  }
+
+  .main-product__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-md);
+  }
+
+  .main-product__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: rgba(45, 45, 45, 0.7);
+  }
+
+  .main-product__trust-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-gold);
+  }
+
+  @media (max-width: 1024px) {
+    .main-product__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .main-product__gallery {
+      position: static;
+    }
+  }
+</style>
+
+<section class="main-product section" data-main-product>
+  <div class="main-product__inner">
+    <div class="main-product__gallery">
+      <div class="main-product__image-main">
+        {%- if product.featured_image -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 800 }}"
+            alt="{{ product.featured_image.alt | default: product.title }}"
+            loading="eager"
+          >
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="main-product__thumbnails">
+          {%- for image in product.images -%}
+            <button class="main-product__thumbnail{% if forloop.first %} is-active{% endif %}" data-thumbnail="{{ forloop.index0 }}">
+              <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | default: product.title }}">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="main-product__info">
+      <span class="main-product__badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+        </svg>
+        Best Seller
+      </span>
+
+      <h1 class="main-product__title">{{ product.title }}</h1>
+
+      <div class="main-product__rating">
+        <div class="main-product__stars">
+          {%- for i in (1..5) -%}
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+            </svg>
+          {%- endfor -%}
+        </div>
+        <span class="main-product__rating-text">5.0 (124 reviews)</span>
+      </div>
+
+      <div class="main-product__price">
+        <span class="main-product__price-current">{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <span class="main-product__price-compare">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      <p class="main-product__description">{{ product.description }}</p>
+
+      <div class="main-product__features">
+        <span class="main-product__feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Smooths Fine Lines
+        </span>
+        <span class="main-product__feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Restores Radiance
+        </span>
+        <span class="main-product__feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Deep Hydration
+        </span>
+        <span class="main-product__feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          60-Day Supply
+        </span>
+      </div>
+
+      {%- form 'product', product, class: 'main-product__form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <div class="main-product__quantity">
+          <span class="main-product__quantity-label">Quantity:</span>
+          <div class="main-product__quantity-controls">
+            <button type="button" class="main-product__quantity-btn" data-quantity-minus>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <input type="number" name="quantity" value="1" min="1" class="main-product__quantity-input" data-quantity-input>
+            <button type="button" class="main-product__quantity-btn" data-quantity-plus>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="main-product__add-btn btn btn--primary btn--large btn--magnetic">
+          Add to Cart — {{ product.price | money }}
+        </button>
+      {%- endform -%}
+
+      <div class="main-product__trust">
+        <span class="main-product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          Free Shipping
+        </span>
+        <span class="main-product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          30-Day Guarantee
+        </span>
+        <span class="main-product__trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          Cruelty-Free
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Quantity controls
+    const minusBtn = document.querySelector('[data-quantity-minus]');
+    const plusBtn = document.querySelector('[data-quantity-plus]');
+    const quantityInput = document.querySelector('[data-quantity-input]');
+
+    if (minusBtn && plusBtn && quantityInput) {
+      minusBtn.addEventListener('click', () => {
+        const val = parseInt(quantityInput.value);
+        if (val > 1) quantityInput.value = val - 1;
+      });
+
+      plusBtn.addEventListener('click', () => {
+        const val = parseInt(quantityInput.value);
+        quantityInput.value = val + 1;
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "class": "section-main-product",
+  "settings": []
+}
+{% endschema %}

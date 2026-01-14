@@ -1,0 +1,545 @@
+{%- comment -%}
+  RELEVER THEME - BEFORE/AFTER SECTION
+  Interactive slider comparison showing transformation results
+{%- endcomment -%}
+
+<style>
+  .before-after {
+    background: var(--color-primary-dark);
+    padding: var(--spacing-2xl) 0;
+    overflow: hidden;
+  }
+
+  .before-after__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .before-after__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .before-after__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .before-after__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .before-after__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(232, 228, 220, 0.75);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .before-after__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .before-after__slider-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .before-after__slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: ew-resize;
+  }
+
+  .before-after__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .before-after__image--before {
+    z-index: 1;
+  }
+
+  .before-after__image--after {
+    z-index: 2;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .before-after__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: var(--color-primary-gold);
+    z-index: 3;
+    transform: translateX(-50%);
+  }
+
+  .before-after__handle-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary-gold);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: pulse-handle 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-handle {
+    0%, 100% {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(201, 162, 39, 0.4);
+    }
+    50% {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 10px rgba(201, 162, 39, 0);
+    }
+  }
+
+  .before-after__handle-button svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-primary-dark);
+  }
+
+  .before-after__labels {
+    position: absolute;
+    bottom: var(--spacing-sm);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    display: flex;
+    justify-content: space-between;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .before-after__label {
+    background: rgba(26, 26, 26, 0.9);
+    color: var(--color-text-light);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+  }
+
+  .before-after__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .before-after__results-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-text-light);
+  }
+
+  .before-after__results-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .before-after__result {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(232, 228, 220, 0.85);
+    font-size: 0.9375rem;
+  }
+
+  .before-after__result-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.15);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-gold);
+    flex-shrink: 0;
+  }
+
+  .before-after__result-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .before-after__stats {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+  }
+
+  .before-after__stat {
+    text-align: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    border-radius: var(--radius-md);
+  }
+
+  .before-after__stat-number {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--color-primary-gold);
+    line-height: 1;
+  }
+
+  .before-after__stat-label {
+    font-size: 0.6875rem;
+    color: rgba(232, 228, 220, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  .before-after__disclaimer {
+    font-size: 0.75rem;
+    color: rgba(232, 228, 220, 0.5);
+    font-style: italic;
+    margin-top: var(--spacing-md);
+  }
+
+  @media (max-width: 1024px) {
+    .before-after__container {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .before-after__content {
+      text-align: center;
+      align-items: center;
+    }
+
+    .before-after__results-list {
+      align-items: center;
+    }
+
+    .before-after__stats {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .before-after {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .before-after__slider-wrapper {
+      max-width: 100%;
+    }
+
+    .before-after__stats {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<section class="before-after section" data-before-after>
+  <div class="before-after__inner">
+    <div class="before-after__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="before-after__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="before-after__title fade-up">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="before-after__subtitle fade-up">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="before-after__container">
+      <div class="before-after__slider-wrapper fade-up">
+        <div class="before-after__slider" data-comparison-slider>
+          {%- if section.settings.image_before != blank -%}
+            <img
+              src="{{ section.settings.image_before | image_url: width: 800 }}"
+              alt="Before"
+              class="before-after__image before-after__image--before"
+              loading="lazy"
+            >
+          {%- else -%}
+            <div class="before-after__image before-after__image--before" style="background: #3d3d3d;"></div>
+          {%- endif -%}
+
+          {%- if section.settings.image_after != blank -%}
+            <img
+              src="{{ section.settings.image_after | image_url: width: 800 }}"
+              alt="After"
+              class="before-after__image before-after__image--after"
+              loading="lazy"
+              data-after-image
+            >
+          {%- else -%}
+            <div class="before-after__image before-after__image--after" style="background: #2d2d2d;" data-after-image></div>
+          {%- endif -%}
+
+          <div class="before-after__handle" data-slider-handle>
+            <div class="before-after__handle-button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8l4 4-4 4M6 8l-4 4 4 4"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="before-after__labels">
+            <span class="before-after__label">Before</span>
+            <span class="before-after__label">After</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="before-after__content fade-up">
+        <h3 class="before-after__results-title">{{ section.settings.results_title }}</h3>
+
+        <div class="before-after__results-list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'result' -%}
+              <div class="before-after__result" {{ block.shopify_attributes }}>
+                <span class="before-after__result-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                {{ block.settings.text }}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.show_stats -%}
+          <div class="before-after__stats">
+            {%- if section.settings.stat_1_number != blank -%}
+              <div class="before-after__stat">
+                <span class="before-after__stat-number">{{ section.settings.stat_1_number }}</span>
+                <span class="before-after__stat-label">{{ section.settings.stat_1_label }}</span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.stat_2_number != blank -%}
+              <div class="before-after__stat">
+                <span class="before-after__stat-number">{{ section.settings.stat_2_number }}</span>
+                <span class="before-after__stat-label">{{ section.settings.stat_2_label }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.disclaimer != blank -%}
+          <p class="before-after__disclaimer">{{ section.settings.disclaimer }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.querySelector('[data-comparison-slider]');
+    if (!slider) return;
+
+    const handle = slider.querySelector('[data-slider-handle]');
+    const afterImage = slider.querySelector('[data-after-image]');
+    let isDown = false;
+
+    function updateSlider(x) {
+      const rect = slider.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      pos = Math.max(0, Math.min(1, pos));
+
+      handle.style.left = `${pos * 100}%`;
+      afterImage.style.clipPath = `inset(0 ${(1 - pos) * 100}% 0 0)`;
+    }
+
+    slider.addEventListener('mousedown', (e) => {
+      isDown = true;
+      updateSlider(e.clientX);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      updateSlider(e.clientX);
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+
+    slider.addEventListener('touchstart', (e) => {
+      updateSlider(e.touches[0].clientX);
+    });
+
+    slider.addEventListener('touchmove', (e) => {
+      updateSlider(e.touches[0].clientX);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Before After",
+  "class": "section-before-after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Real Results"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "See the Transformation"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Drag the slider to see real results from our customers after 4 weeks of consistent use."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After Image"
+    },
+    {
+      "type": "header",
+      "content": "Results Content"
+    },
+    {
+      "type": "text",
+      "id": "results_title",
+      "label": "Results Title",
+      "default": "Results After 4 Weeks"
+    },
+    {
+      "type": "header",
+      "content": "Statistics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Statistics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 Number",
+      "default": "93%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "Smoother Skin"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 Number",
+      "default": "87%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "More Radiant"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "*Individual results may vary. Photos are unretouched."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Result Text",
+          "default": "Visibly smoother fine lines"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before After",
+      "blocks": [
+        {
+          "type": "result",
+          "settings": { "text": "Visibly smoother fine lines" }
+        },
+        {
+          "type": "result",
+          "settings": { "text": "More even skin tone" }
+        },
+        {
+          "type": "result",
+          "settings": { "text": "Improved skin texture" }
+        },
+        {
+          "type": "result",
+          "settings": { "text": "Enhanced radiance and glow" }
+        },
+        {
+          "type": "result",
+          "settings": { "text": "Increased firmness and elasticity" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

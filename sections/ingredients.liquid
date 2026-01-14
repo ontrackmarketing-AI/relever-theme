@@ -1,0 +1,577 @@
+{%- comment -%}
+  RELEVER THEME - INGREDIENTS SECTION
+  "What's Inside?" - Expandable ingredient cards with details
+{%- endcomment -%}
+
+<style>
+  .ingredients {
+    background: var(--color-cream);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ingredients__bg-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .ingredients__bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ingredients__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredients__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .ingredients__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .ingredients__eyebrow::before,
+  .ingredients__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .ingredients__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .ingredients__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .ingredients__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .ingredients__card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ingredients__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .ingredients__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(201, 162, 39, 0.3);
+  }
+
+  .ingredients__card:hover::before {
+    opacity: 1;
+  }
+
+  .ingredients__card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredients__card-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--color-primary-gold);
+    flex-shrink: 0;
+    transition: all var(--transition-medium);
+  }
+
+  .ingredients__card:hover .ingredients__card-icon {
+    background: var(--color-primary-gold);
+    color: white;
+  }
+
+  .ingredients__card-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ingredients__card-info {
+    flex: 1;
+  }
+
+  .ingredients__card-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .ingredients__card-subtitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+  }
+
+  .ingredients__card-description {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredients__card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-medium);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ingredients__card.is-expanded .ingredients__card-details {
+    max-height: 200px;
+  }
+
+  .ingredients__card-details-inner {
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ingredients__card-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ingredients__card-benefit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-text-dark);
+    background: rgba(201, 162, 39, 0.1);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+  }
+
+  .ingredients__card-benefit-icon {
+    width: 12px;
+    height: 12px;
+    color: var(--color-primary-gold);
+  }
+
+  .ingredients__card-expand {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-alt);
+    color: var(--color-text-light);
+    transition: all var(--transition-fast);
+  }
+
+  .ingredients__card:hover .ingredients__card-expand {
+    background: rgba(201, 162, 39, 0.1);
+    color: var(--color-primary-gold);
+  }
+
+  .ingredients__card-expand svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition-fast);
+  }
+
+  .ingredients__card.is-expanded .ingredients__card-expand svg {
+    transform: rotate(180deg);
+  }
+
+  .ingredients__note {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    font-style: italic;
+  }
+
+  @media (max-width: 1024px) {
+    .ingredients__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ingredients {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .ingredients__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ingredients__card {
+      padding: var(--spacing-md);
+    }
+  }
+</style>
+
+<section class="ingredients section" data-ingredients>
+  {%- if section.settings.background_image != blank -%}
+    <div class="ingredients__bg-image">
+      <img
+        src="{{ section.settings.background_image | image_url: width: 800 }}"
+        alt=""
+        loading="lazy"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="ingredients__inner">
+    <div class="ingredients__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="ingredients__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="ingredients__title fade-up">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="ingredients__subtitle fade-up">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="ingredients__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          <div class="ingredients__card fade-up" style="animation-delay: {{ forloop.index | times: 0.1 }}s" data-ingredient-card {{ block.shopify_attributes }}>
+            <button class="ingredients__card-expand" aria-label="Toggle details">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="ingredients__card-header">
+              <div class="ingredients__card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  {%- case block.settings.icon -%}
+                    {%- when 'vitamin' -%}
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v12M6 12h12"></path>
+                    {%- when 'droplet' -%}
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    {%- when 'leaf' -%}
+                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                    {%- when 'gem' -%}
+                      <path d="M6 3h12l4 6-10 13L2 9l4-6z"></path>
+                      <path d="M2 9h20M12 22V9"></path>
+                    {%- when 'sparkle' -%}
+                      <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"></path>
+                      <path d="M19 13l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path>
+                    {%- when 'flask' -%}
+                      <path d="M9 3h6M10 9V3M14 9V3M5 21h14M6 12l-1 9h14l-1-9"></path>
+                      <path d="M10 9a4 4 0 0 0-4 3M14 9a4 4 0 0 1 4 3"></path>
+                    {%- else -%}
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                  {%- endcase -%}
+                </svg>
+              </div>
+              <div class="ingredients__card-info">
+                <h3 class="ingredients__card-name">{{ block.settings.name }}</h3>
+                {%- if block.settings.subtitle != blank -%}
+                  <span class="ingredients__card-subtitle">{{ block.settings.subtitle }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <p class="ingredients__card-description">{{ block.settings.description }}</p>
+
+            <div class="ingredients__card-details">
+              <div class="ingredients__card-details-inner">
+                <div class="ingredients__card-benefits">
+                  {%- if block.settings.benefit_1 != blank -%}
+                    <span class="ingredients__card-benefit">
+                      <svg class="ingredients__card-benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      {{ block.settings.benefit_1 }}
+                    </span>
+                  {%- endif -%}
+                  {%- if block.settings.benefit_2 != blank -%}
+                    <span class="ingredients__card-benefit">
+                      <svg class="ingredients__card-benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      {{ block.settings.benefit_2 }}
+                    </span>
+                  {%- endif -%}
+                  {%- if block.settings.benefit_3 != blank -%}
+                    <span class="ingredients__card-benefit">
+                      <svg class="ingredients__card-benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      {{ block.settings.benefit_3 }}
+                    </span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.note != blank -%}
+      <p class="ingredients__note fade-up">{{ section.settings.note }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('[data-ingredient-card]');
+
+    cards.forEach(card => {
+      card.addEventListener('click', function() {
+        this.classList.toggle('is-expanded');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "class": "section-ingredients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Key Actives"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What's Inside?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Our formula combines the most effective anti-aging ingredients backed by science, delivering visible results without irritation."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Bottom Note",
+      "default": "Click any ingredient to learn more about its benefits."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "vitamin", "label": "Vitamin" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "gem", "label": "Gem" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "flask", "label": "Flask" }
+          ],
+          "default": "vitamin"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Ingredient Name",
+          "default": "Vitamin C"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Antioxidant Powerhouse"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A potent antioxidant that brightens skin, evens tone, and protects against environmental stressors."
+        },
+        {
+          "type": "text",
+          "id": "benefit_1",
+          "label": "Benefit 1",
+          "default": "Brightens"
+        },
+        {
+          "type": "text",
+          "id": "benefit_2",
+          "label": "Benefit 2",
+          "default": "Protects"
+        },
+        {
+          "type": "text",
+          "id": "benefit_3",
+          "label": "Benefit 3",
+          "default": "Firms"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "vitamin",
+            "name": "Nicotinamide",
+            "subtitle": "Vitamin B3",
+            "description": "Improves skin texture, strengthens the barrier, and helps minimize the appearance of pores and fine lines.",
+            "benefit_1": "Texture",
+            "benefit_2": "Barrier",
+            "benefit_3": "Pores"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "sparkle",
+            "name": "Vitamin C",
+            "subtitle": "Antioxidant Powerhouse",
+            "description": "A potent antioxidant that brightens skin, evens tone, and protects against environmental stressors.",
+            "benefit_1": "Brightens",
+            "benefit_2": "Protects",
+            "benefit_3": "Evens"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "gem",
+            "name": "Swiss Golden Caviar",
+            "subtitle": "Luxurious Extract",
+            "description": "Rich in proteins and minerals that nourish and revitalize skin for a more youthful, radiant appearance.",
+            "benefit_1": "Nourishes",
+            "benefit_2": "Revitalizes",
+            "benefit_3": "Radiance"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "leaf",
+            "name": "Resveratrol",
+            "subtitle": "Antioxidant Protection",
+            "description": "A powerful plant-derived antioxidant that helps protect skin from oxidative stress and supports skin resilience.",
+            "benefit_1": "Antioxidant",
+            "benefit_2": "Protective",
+            "benefit_3": "Resilience"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "flask",
+            "name": "Carnosine",
+            "subtitle": "Skin Resilience Support",
+            "description": "An amino acid compound that helps protect against glycation and supports skin firmness and elasticity.",
+            "benefit_1": "Anti-glycation",
+            "benefit_2": "Firmness",
+            "benefit_3": "Elasticity"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "icon": "droplet",
+            "name": "Marine Collagen",
+            "subtitle": "Deep Hydration",
+            "description": "Highly bioavailable collagen that helps improve skin hydration, elasticity, and overall suppleness.",
+            "benefit_1": "Hydrates",
+            "benefit_2": "Plumps",
+            "benefit_3": "Firms"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

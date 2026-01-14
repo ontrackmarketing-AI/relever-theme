@@ -1,0 +1,468 @@
+{%- comment -%}
+  RELEVER THEME - APPLICATION GUIDE SECTION
+  "How Do You Use This Serum?" - Step-by-step instructions
+{%- endcomment -%}
+
+<style>
+  .application-guide {
+    background: var(--color-primary-dark);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .application-guide__bg-glow {
+    position: absolute;
+    top: 20%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .application-guide__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 1;
+  }
+
+  .application-guide__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .application-guide__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .application-guide__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .application-guide__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(232, 228, 220, 0.75);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .application-guide__content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .application-guide__image-wrapper {
+    position: relative;
+  }
+
+  .application-guide__image {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .application-guide__image-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.2) 0%, transparent 70%);
+    border-radius: var(--radius-full);
+    filter: blur(40px);
+    z-index: -1;
+  }
+
+  .application-guide__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .application-guide__step {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-medium);
+  }
+
+  .application-guide__step:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(201, 162, 39, 0.3);
+    transform: translateX(8px);
+  }
+
+  .application-guide__step-number {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.15);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-primary-gold);
+    flex-shrink: 0;
+    transition: all var(--transition-medium);
+  }
+
+  .application-guide__step:hover .application-guide__step-number {
+    background: var(--color-primary-gold);
+    color: var(--color-primary-dark);
+  }
+
+  .application-guide__step-content {
+    flex: 1;
+  }
+
+  .application-guide__step-label {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .application-guide__step-title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    margin-bottom: 0.375rem;
+  }
+
+  .application-guide__step-description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(232, 228, 220, 0.7);
+  }
+
+  .application-guide__tips {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    border-radius: var(--radius-lg);
+  }
+
+  .application-guide__tips-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .application-guide__tips-title svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .application-guide__tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .application-guide__tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(232, 228, 220, 0.8);
+  }
+
+  .application-guide__tip-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary-gold);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  @media (max-width: 1024px) {
+    .application-guide__content {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .application-guide__image-wrapper {
+      order: 1;
+    }
+
+    .application-guide__steps {
+      order: 2;
+    }
+
+    .application-guide__image {
+      max-width: 280px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .application-guide {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .application-guide__step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+    }
+
+    .application-guide__step:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<section class="application-guide section" data-application-guide>
+  <div class="application-guide__bg-glow"></div>
+
+  <div class="application-guide__inner">
+    <div class="application-guide__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="application-guide__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="application-guide__title fade-up">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="application-guide__subtitle fade-up">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="application-guide__content">
+      <div class="application-guide__image-wrapper fade-up">
+        <div class="application-guide__image-glow"></div>
+        {%- if section.settings.product_image != blank -%}
+          <img
+            src="{{ section.settings.product_image | image_url: width: 600 }}"
+            alt="{{ section.settings.product_image.alt | default: 'Relever Age Defying Serum' }}"
+            class="application-guide__image"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="application-guide__steps">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            <div class="application-guide__step fade-up" style="animation-delay: {{ forloop.index | times: 0.1 }}s" {{ block.shopify_attributes }}>
+              <div class="application-guide__step-number">{{ forloop.index }}</div>
+              <div class="application-guide__step-content">
+                <span class="application-guide__step-label">{{ block.settings.label }}</span>
+                <h3 class="application-guide__step-title">{{ block.settings.title }}</h3>
+                <p class="application-guide__step-description">{{ block.settings.description }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if section.settings.show_tips -%}
+          <div class="application-guide__tips fade-up">
+            <h4 class="application-guide__tips-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              Pro Tips
+            </h4>
+            <div class="application-guide__tips-list">
+              {%- if section.settings.tip_1 != blank -%}
+                <span class="application-guide__tip">
+                  <svg class="application-guide__tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ section.settings.tip_1 }}
+                </span>
+              {%- endif -%}
+              {%- if section.settings.tip_2 != blank -%}
+                <span class="application-guide__tip">
+                  <svg class="application-guide__tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ section.settings.tip_2 }}
+                </span>
+              {%- endif -%}
+              {%- if section.settings.tip_3 != blank -%}
+                <span class="application-guide__tip">
+                  <svg class="application-guide__tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ section.settings.tip_3 }}
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Application Guide",
+  "class": "section-application-guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "How To Use"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How Do You Use This Anti-Aging Serum?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Follow these simple steps for optimal results. Consistency is key to achieving your best skin."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "header",
+      "content": "Pro Tips"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tips",
+      "label": "Show Pro Tips",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tip_1",
+      "label": "Tip 1",
+      "default": "Use morning and evening for best results"
+    },
+    {
+      "type": "text",
+      "id": "tip_2",
+      "label": "Tip 2",
+      "default": "Store in a cool, dry place away from direct sunlight"
+    },
+    {
+      "type": "text",
+      "id": "tip_3",
+      "label": "Tip 3",
+      "default": "Pair with SPF during daytime for enhanced protection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Step Label",
+          "default": "Step 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cleanse"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Start with a clean, dry face. Remove makeup and impurities to allow better absorption."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Application Guide",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step 1",
+            "title": "Cleanse",
+            "description": "Start with a clean, dry face. Remove makeup and impurities to allow better absorption."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step 2",
+            "title": "Apply",
+            "description": "Dispense 1-2 full droppers of serum into your palm or directly onto your face."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step 3",
+            "title": "Massage",
+            "description": "Gently massage the serum in upward motions, focusing on areas of concern."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step 4",
+            "title": "Moisturize",
+            "description": "Follow with your preferred moisturizer to seal in the active ingredients."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

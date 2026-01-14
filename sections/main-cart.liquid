@@ -1,0 +1,341 @@
+{%- comment -%}
+  RELEVER THEME - MAIN CART SECTION
+  Shopping cart page layout
+{%- endcomment -%}
+
+<style>
+  .main-cart {
+    background: var(--color-cream);
+    padding: var(--spacing-xl) 0 var(--spacing-2xl);
+    min-height: 60vh;
+  }
+
+  .main-cart__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .main-cart__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .main-cart__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 400;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__empty {
+    text-align: center;
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .main-cart__empty-icon {
+    width: 80px;
+    height: 80px;
+    color: rgba(45, 45, 45, 0.2);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .main-cart__empty-text {
+    font-size: 1.125rem;
+    color: rgba(45, 45, 45, 0.7);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .main-cart__content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .main-cart__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .main-cart__item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: var(--spacing-md);
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    align-items: center;
+  }
+
+  .main-cart__item-image {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-md);
+    background: var(--color-cream);
+    padding: var(--spacing-xs);
+  }
+
+  .main-cart__item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .main-cart__item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .main-cart__item-title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__item-price {
+    font-size: 1rem;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__item-quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(45, 45, 45, 0.2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .main-cart__item-qty-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__item-qty-btn:hover {
+    background: rgba(45, 45, 45, 0.05);
+  }
+
+  .main-cart__item-qty-input {
+    width: 48px;
+    height: 36px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid rgba(45, 45, 45, 0.2);
+    border-right: 1px solid rgba(45, 45, 45, 0.2);
+  }
+
+  .main-cart__item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-sm);
+  }
+
+  .main-cart__item-total {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__item-remove {
+    font-size: 0.75rem;
+    color: rgba(45, 45, 45, 0.6);
+    text-decoration: underline;
+  }
+
+  .main-cart__item-remove:hover {
+    color: #c00;
+  }
+
+  .main-cart__summary {
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-md));
+  }
+
+  .main-cart__summary-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(45, 45, 45, 0.1);
+  }
+
+  .main-cart__summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.9375rem;
+    color: rgba(45, 45, 45, 0.8);
+  }
+
+  .main-cart__summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    border-top: 1px solid rgba(45, 45, 45, 0.1);
+  }
+
+  .main-cart__summary-total-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__summary-total-price {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+  }
+
+  .main-cart__checkout {
+    width: 100%;
+    margin-top: var(--spacing-md);
+  }
+
+  .main-cart__summary-note {
+    font-size: 0.75rem;
+    color: rgba(45, 45, 45, 0.6);
+    text-align: center;
+    margin-top: var(--spacing-sm);
+  }
+
+  @media (max-width: 1024px) {
+    .main-cart__content {
+      grid-template-columns: 1fr;
+    }
+
+    .main-cart__summary {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .main-cart__item {
+      grid-template-columns: 80px 1fr;
+      gap: var(--spacing-sm);
+    }
+
+    .main-cart__item-image {
+      width: 80px;
+      height: 80px;
+    }
+
+    .main-cart__item-actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
+
+<section class="main-cart section">
+  <div class="main-cart__inner">
+    <div class="main-cart__header">
+      <h1 class="main-cart__title">Your Cart</h1>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="main-cart__content">
+        <div class="main-cart__items">
+          {%- for item in cart.items -%}
+            <div class="main-cart__item">
+              <div class="main-cart__item-image">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 300 }}" alt="{{ item.title }}">
+                {%- endif -%}
+              </div>
+
+              <div class="main-cart__item-details">
+                <h3 class="main-cart__item-title">{{ item.product.title }}</h3>
+                <span class="main-cart__item-price">{{ item.price | money }}</span>
+
+                <div class="main-cart__item-quantity">
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="main-cart__item-qty-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </a>
+                  <span class="main-cart__item-qty-input">{{ item.quantity }}</span>
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="main-cart__item-qty-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="main-cart__item-actions">
+                <span class="main-cart__item-total">{{ item.line_price | money }}</span>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" class="main-cart__item-remove">Remove</a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="main-cart__summary">
+          <h2 class="main-cart__summary-title">Order Summary</h2>
+
+          <div class="main-cart__summary-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="main-cart__summary-row">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+
+          <div class="main-cart__summary-total">
+            <span class="main-cart__summary-total-label">Total</span>
+            <span class="main-cart__summary-total-price">{{ cart.total_price | money }}</span>
+          </div>
+
+          <a href="/checkout" class="main-cart__checkout btn btn--primary btn--large">
+            Checkout
+          </a>
+
+          <p class="main-cart__summary-note">Free shipping on all orders</p>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="main-cart__empty">
+        <svg class="main-cart__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <p class="main-cart__empty-text">Your cart is empty</p>
+        <a href="/" class="btn btn--primary btn--large">Continue Shopping</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

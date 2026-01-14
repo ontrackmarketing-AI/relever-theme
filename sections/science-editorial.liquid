@@ -1,0 +1,527 @@
+{%- comment -%}
+  RELEVER THEME - SCIENCE EDITORIAL SECTION
+  Photo-led editorial layout replacing the repetitive 1-2-3 card grid
+  Alternating full-width photo + text blocks for magazine-style storytelling
+{%- endcomment -%}
+
+<style>
+  .science-editorial {
+    background: var(--color-cream);
+    overflow: hidden;
+  }
+
+  .science-editorial__header {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-xl);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .science-editorial__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .science-editorial__eyebrow::before,
+  .science-editorial__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .science-editorial__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .science-editorial__subtitle {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+  }
+
+  /* Editorial Block - Alternating Layout */
+  .editorial-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+    position: relative;
+  }
+
+  .editorial-block--reverse {
+    direction: rtl;
+  }
+
+  .editorial-block--reverse > * {
+    direction: ltr;
+  }
+
+  /* Image Side */
+  .editorial-block__image {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-cream);
+  }
+
+  .editorial-block__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .editorial-block:hover .editorial-block__image img {
+    transform: scale(1.03);
+  }
+
+  .editorial-block__image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.08) 0%, rgba(201, 162, 39, 0.15) 100%);
+    color: var(--color-primary-gold);
+    text-align: center;
+    padding: var(--spacing-lg);
+  }
+
+  .editorial-block__image-placeholder svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.5;
+  }
+
+  .editorial-block__image-placeholder span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Content Side */
+  .editorial-block__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    position: relative;
+  }
+
+  .editorial-block__number {
+    position: absolute;
+    top: var(--spacing-lg);
+    right: var(--spacing-lg);
+    font-family: var(--font-heading);
+    font-size: 8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(201, 162, 39, 0.08);
+    pointer-events: none;
+  }
+
+  .editorial-block--reverse .editorial-block__number {
+    right: auto;
+    left: var(--spacing-lg);
+  }
+
+  .editorial-block__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .editorial-block__label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--color-primary-gold);
+  }
+
+  .editorial-block__heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .editorial-block__text {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    max-width: 480px;
+  }
+
+  .editorial-block__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .editorial-block__benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-dark);
+  }
+
+  .editorial-block__benefit-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--color-primary-gold);
+  }
+
+  /* Background variations for visual interest */
+  .editorial-block:nth-child(even) .editorial-block__content {
+    background: white;
+  }
+
+  .editorial-block:nth-child(odd) .editorial-block__content {
+    background: var(--color-cream);
+  }
+
+  /* Decorative elements */
+  .editorial-block__decor {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(201, 162, 39, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .editorial-block:nth-child(1) .editorial-block__decor {
+    bottom: -50px;
+    left: -50px;
+  }
+
+  .editorial-block:nth-child(2) .editorial-block__decor {
+    top: -50px;
+    right: -50px;
+  }
+
+  .editorial-block:nth-child(3) .editorial-block__decor {
+    bottom: -50px;
+    right: -50px;
+  }
+
+  @media (max-width: 1024px) {
+    .editorial-block {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .editorial-block--reverse {
+      direction: ltr;
+    }
+
+    .editorial-block__image {
+      height: 50vh;
+      min-height: 350px;
+    }
+
+    .editorial-block__content {
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .editorial-block__number {
+      font-size: 5rem;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+    }
+
+    .editorial-block--reverse .editorial-block__number {
+      left: auto;
+      right: var(--spacing-md);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .science-editorial__header {
+      padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+    }
+
+    .editorial-block__image {
+      height: 40vh;
+      min-height: 280px;
+    }
+
+    .editorial-block__content {
+      padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .editorial-block__heading {
+      font-size: 1.75rem;
+    }
+
+    .editorial-block__text {
+      font-size: 1rem;
+    }
+
+    .editorial-block__number {
+      font-size: 4rem;
+    }
+  }
+</style>
+
+<section class="science-editorial section" data-science-editorial>
+  <div class="science-editorial__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="science-editorial__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+
+    <h2 class="science-editorial__title fade-up">{{ section.settings.title }}</h2>
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="science-editorial__subtitle fade-up">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- assign block_index = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'pillar' -%}
+      {%- assign block_index = block_index | plus: 1 -%}
+      {%- assign is_reverse = block_index | modulo: 2 | equals: 0 -%}
+
+      <div class="editorial-block{% if is_reverse %} editorial-block--reverse{% endif %} fade-up" {{ block.shopify_attributes }}>
+        <div class="editorial-block__image">
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 1200 }}"
+              alt="{{ block.settings.title }}"
+              loading="lazy"
+              width="1200"
+              height="800"
+            >
+          {%- else -%}
+            <div class="editorial-block__image-placeholder">
+              {%- case block.settings.icon -%}
+                {%- when 'target' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                  <span>Application photo needed</span>
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                  <span>Protection imagery needed</span>
+                {%- when 'droplet' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                  <span>Hydration photo needed</span>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>Photo placeholder</span>
+              {%- endcase -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="editorial-block__content">
+          <span class="editorial-block__number">{{ block_index }}</span>
+          <div class="editorial-block__decor"></div>
+
+          <span class="editorial-block__label">{{ block.settings.label }}</span>
+          <h3 class="editorial-block__heading">{{ block.settings.title }}</h3>
+          <p class="editorial-block__text">{{ block.settings.description }}</p>
+
+          {%- if block.settings.benefit_1 != blank -%}
+            <div class="editorial-block__benefits">
+              {%- if block.settings.benefit_1 != blank -%}
+                <span class="editorial-block__benefit">
+                  <svg class="editorial-block__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ block.settings.benefit_1 }}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.benefit_2 != blank -%}
+                <span class="editorial-block__benefit">
+                  <svg class="editorial-block__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ block.settings.benefit_2 }}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.benefit_3 != blank -%}
+                <span class="editorial-block__benefit">
+                  <svg class="editorial-block__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {{ block.settings.benefit_3 }}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Science Editorial",
+  "class": "section-science-editorial",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How Our Serum Works"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Three powerful pillars working in harmony to transform your skin from within."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Pillar Image",
+          "info": "Recommended: 1200x800px lifestyle or product photo"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Placeholder Icon (used if no image)",
+          "options": [
+            { "value": "target", "label": "Target" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "target"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Pillar One"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Target"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A focused blend of vitamins, peptides, and bioactive compounds that smooth fine lines and refine texture at the cellular level."
+        },
+        {
+          "type": "text",
+          "id": "benefit_1",
+          "label": "Benefit 1",
+          "default": "Smooths fine lines"
+        },
+        {
+          "type": "text",
+          "id": "benefit_2",
+          "label": "Benefit 2",
+          "default": "Refines skin texture"
+        },
+        {
+          "type": "text",
+          "id": "benefit_3",
+          "label": "Benefit 3",
+          "default": "Evens skin tone"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Science Editorial",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "target",
+            "label": "Pillar One",
+            "title": "Target",
+            "description": "A focused blend of vitamins, peptides, and bioactive compounds works at the cellular level to address visible signs of aging, smoothing fine lines and refining texture.",
+            "benefit_1": "Smooths fine lines",
+            "benefit_2": "Refines skin texture",
+            "benefit_3": "Evens skin tone"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "label": "Pillar Two",
+            "title": "Defend",
+            "description": "Powerful antioxidants and bioactive ferments create an invisible shield, protecting against environmental stressors and free radicals that accelerate premature aging.",
+            "benefit_1": "Shields from free radicals",
+            "benefit_2": "Prevents oxidative stress",
+            "benefit_3": "Strengthens skin barrier"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "droplet",
+            "label": "Pillar Three",
+            "title": "Hydrate",
+            "description": "Skin-identical emollients and moisture-binding complexes deliver deep, lasting hydration that plumps from within, restoring elasticity and youthful resilience.",
+            "benefit_1": "Deep, lasting hydration",
+            "benefit_2": "Plumps fine lines",
+            "benefit_3": "Restores elasticity"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

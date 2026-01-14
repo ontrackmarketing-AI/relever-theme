@@ -1,0 +1,393 @@
+{%- comment -%}
+  RELEVER THEME - BRAND STORY SECTION
+  "Who Is Relever?" - Light background with text and lifestyle image
+{%- endcomment -%}
+
+<style>
+  .brand-story {
+    background: var(--color-surface);
+    padding: var(--spacing-2xl) 0;
+    overflow: hidden;
+  }
+
+  .brand-story__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .brand-story__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .brand-story__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+  }
+
+  .brand-story__eyebrow::before,
+  .brand-story__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .brand-story__eyebrow::before {
+    display: none;
+  }
+
+  .brand-story__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+  }
+
+  .brand-story__title-highlight {
+    color: var(--color-primary-gold);
+    font-style: italic;
+  }
+
+  .brand-story__description {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text-light);
+    max-width: 520px;
+  }
+
+  .brand-story__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+
+  .brand-story__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    color: var(--color-primary-gold);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all var(--transition-fast);
+  }
+
+  .brand-story__value:hover {
+    background: rgba(201, 162, 39, 0.2);
+    border-color: var(--color-primary-gold);
+  }
+
+  .brand-story__value-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .brand-story__cta {
+    margin-top: var(--spacing-md);
+  }
+
+  .brand-story__image-container {
+    position: relative;
+  }
+
+  .brand-story__image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .brand-story__image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .brand-story__image-wrapper:hover .brand-story__image {
+    transform: scale(1.05);
+  }
+
+  .brand-story__image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 50%,
+      rgba(201, 162, 39, 0.05) 100%
+    );
+    pointer-events: none;
+  }
+
+  .brand-story__accent {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 150px;
+    height: 150px;
+    border: 2px solid var(--color-primary-gold);
+    border-radius: var(--radius-lg);
+    opacity: 0.2;
+    z-index: -1;
+  }
+
+  .brand-story__quote {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-primary-gold);
+    box-shadow: var(--shadow-md);
+  }
+
+  .brand-story__quote-text {
+    font-family: var(--font-accent);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--color-primary-gold);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1024px) {
+    .brand-story__inner {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .brand-story__content {
+      order: 2;
+      text-align: center;
+      align-items: center;
+    }
+
+    .brand-story__description {
+      max-width: 100%;
+    }
+
+    .brand-story__values {
+      justify-content: center;
+    }
+
+    .brand-story__image-container {
+      order: 1;
+    }
+
+    .brand-story__image {
+      height: 400px;
+    }
+
+    .brand-story__accent {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-story {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .brand-story__image {
+      height: 300px;
+    }
+
+    .brand-story__quote {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      margin-top: var(--spacing-md);
+    }
+  }
+</style>
+
+<section class="brand-story section" data-brand-story>
+  <div class="brand-story__inner">
+    <div class="brand-story__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="brand-story__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="brand-story__title fade-up">
+        {{ section.settings.title }}
+        {%- if section.settings.title_highlight != blank -%}
+          <span class="brand-story__title-highlight">{{ section.settings.title_highlight }}</span>
+        {%- endif -%}
+      </h2>
+
+      <p class="brand-story__description fade-up">{{ section.settings.description }}</p>
+
+      {%- if section.settings.show_values -%}
+        <div class="brand-story__values">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'value' -%}
+              <span class="brand-story__value fade-up" style="animation-delay: {{ forloop.index | times: 0.1 }}s" {{ block.shopify_attributes }}>
+                <svg class="brand-story__value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                {{ block.settings.text }}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_text != blank -%}
+        <div class="brand-story__cta fade-up">
+          <a href="{{ section.settings.cta_link }}" class="btn btn--secondary btn--magnetic">
+            {{ section.settings.cta_text }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="brand-story__image-container fade-up">
+      <div class="brand-story__image-wrapper">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt="{{ section.settings.image.alt | default: 'Relever brand story' }}"
+            class="brand-story__image"
+            loading="lazy"
+            width="600"
+            height="500"
+          >
+        {%- else -%}
+          <div class="brand-story__image" style="background: linear-gradient(135deg, #e5e5e5 0%, #fafafa 100%);"></div>
+        {%- endif -%}
+        <div class="brand-story__image-overlay"></div>
+
+        {%- if section.settings.quote != blank -%}
+          <div class="brand-story__quote">
+            <p class="brand-story__quote-text">"{{ section.settings.quote }}"</p>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="brand-story__accent"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story",
+  "class": "section-brand-story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Who Is"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Title Highlight (Italic)",
+      "default": "Relever?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Relever is a luxury skincare brand dedicated to timeless beauty. We believe radiant, healthy skin is achievable at any age. Our science-backed formulations combine the finest active ingredients with elegant simplicity—because sophisticated women deserve skincare that delivers real results without compromise."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Quote Overlay",
+      "default": "We Speak the Language of Skin."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_values",
+      "label": "Show Brand Values",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Brand Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Value Text",
+          "default": "Science-Backed"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": { "text": "Science-Backed" }
+        },
+        {
+          "type": "value",
+          "settings": { "text": "Cruelty-Free" }
+        },
+        {
+          "type": "value",
+          "settings": { "text": "Clean Formula" }
+        },
+        {
+          "type": "value",
+          "settings": { "text": "Results-Driven" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

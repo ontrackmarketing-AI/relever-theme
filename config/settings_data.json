@@ -1,0 +1,42 @@
+{
+  "current": {
+    "color_primary_dark": "#1a1a1a",
+    "color_primary_gold": "#c9a227",
+    "color_cream": "#ffffff",
+    "color_surface": "#fafafa",
+    "color_surface_alt": "#f5f5f5",
+    "color_border": "#e5e5e5",
+    "color_text_light": "#6b7280",
+    "color_text_dark": "#1a1a1a",
+    "color_accent_green": "#4a5d4a",
+    "font_heading": "cormorant_garamond_n4",
+    "font_heading_scale": 100,
+    "font_body": "inter_n4",
+    "font_body_scale": 100,
+    "logo_width": 150,
+    "social_instagram": "https://instagram.com/relever",
+    "social_tiktok": "https://tiktok.com/@relever",
+    "product_price": "$120.00",
+    "product_size": "60 mL / 2 fl. oz",
+    "product_supply_duration": "60-day supply",
+    "seo_title_suffix": "| Relever Skincare",
+    "seo_default_description": "Discover Relever's luxury anti-aging serum with Vitamin C, marine collagen & resveratrol. Visibly smooth fine lines & restore radiance. $120 | Free shipping.",
+    "cart_type": "drawer",
+    "cart_show_free_shipping": true,
+    "cart_free_shipping_threshold": "100",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}

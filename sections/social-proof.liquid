@@ -1,0 +1,560 @@
+{%- comment -%}
+  RELEVER THEME - SOCIAL PROOF SECTION
+  Consolidated section: Before/After slider + 3 best testimonials
+  Maximum credibility, minimum scroll
+{%- endcomment -%}
+
+<style>
+  .social-proof {
+    background: var(--color-primary-dark);
+    padding: var(--spacing-xl) 0;
+    overflow: hidden;
+  }
+
+  .social-proof__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .social-proof__header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .social-proof__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .social-proof__eyebrow::before,
+  .social-proof__eyebrow::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .social-proof__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-light);
+  }
+
+  /* Before/After Slider */
+  .social-proof__comparison {
+    max-width: 500px;
+    margin: 0 auto var(--spacing-lg);
+  }
+
+  .social-proof__slider {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: ew-resize;
+    background: var(--color-cream);
+  }
+
+  .social-proof__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .social-proof__image--before {
+    z-index: 1;
+  }
+
+  .social-proof__image--after {
+    z-index: 2;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .social-proof__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: var(--color-primary-gold);
+    z-index: 3;
+    transform: translateX(-50%);
+  }
+
+  .social-proof__handle-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary-gold);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .social-proof__handle-btn svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary-dark);
+  }
+
+  .social-proof__labels {
+    position: absolute;
+    bottom: var(--spacing-sm);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    display: flex;
+    justify-content: space-between;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .social-proof__label {
+    background: rgba(26, 26, 26, 0.85);
+    color: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .social-proof__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(201, 162, 39, 0.25) 100%);
+    color: var(--color-primary-gold);
+    font-size: 0.875rem;
+    text-align: center;
+    padding: var(--spacing-md);
+  }
+
+  /* Testimonials Grid */
+  .social-proof__testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .social-proof__card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    transition: all var(--transition-base);
+  }
+
+  .social-proof__card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-primary-gold);
+    transform: translateY(-4px);
+  }
+
+  .social-proof__stars {
+    display: flex;
+    gap: 0.125rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .social-proof__star {
+    width: 14px;
+    height: 14px;
+    color: var(--color-primary-gold);
+  }
+
+  .social-proof__quote {
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: rgba(232, 228, 220, 0.9);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .social-proof__author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .social-proof__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-primary-gold) 0%, #d4af37 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .social-proof__avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+  }
+
+  .social-proof__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+  }
+
+  .social-proof__badge {
+    font-size: 0.6875rem;
+    color: rgba(232, 228, 220, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .social-proof__verified {
+    width: 12px;
+    height: 12px;
+    color: #4CAF50;
+  }
+
+  /* Summary Stats */
+  .social-proof__summary {
+    text-align: center;
+    color: rgba(232, 228, 220, 0.7);
+    font-size: 0.875rem;
+  }
+
+  .social-proof__summary-highlight {
+    color: var(--color-primary-gold);
+    font-weight: 600;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    .social-proof__testimonials {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-sm);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .social-proof {
+      padding: var(--spacing-lg) 0;
+    }
+
+    .social-proof__comparison {
+      max-width: 100%;
+    }
+
+    .social-proof__card {
+      padding: var(--spacing-sm);
+    }
+
+    .social-proof__quote {
+      font-size: 0.875rem;
+    }
+  }
+</style>
+
+<section class="social-proof section" data-social-proof>
+  <div class="social-proof__inner">
+    <div class="social-proof__header fade-up">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="social-proof__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="social-proof__title">{{ section.settings.title }}</h2>
+    </div>
+
+    {%- comment -%} Before/After Comparison {%- endcomment -%}
+    {%- if section.settings.show_comparison -%}
+      <div class="social-proof__comparison fade-up">
+        <div class="social-proof__slider" data-comparison-slider>
+          {%- if section.settings.image_before != blank -%}
+            <img
+              src="{{ section.settings.image_before | image_url: width: 600 }}"
+              alt="Before"
+              class="social-proof__image social-proof__image--before"
+              loading="lazy"
+            >
+          {%- else -%}
+            <div class="social-proof__image social-proof__image--before social-proof__placeholder">
+              Before photo placeholder
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.image_after != blank -%}
+            <img
+              src="{{ section.settings.image_after | image_url: width: 600 }}"
+              alt="After"
+              class="social-proof__image social-proof__image--after"
+              loading="lazy"
+              data-after-image
+            >
+          {%- else -%}
+            <div class="social-proof__image social-proof__image--after social-proof__placeholder" data-after-image>
+              After photo placeholder
+            </div>
+          {%- endif -%}
+
+          <div class="social-proof__handle" data-slider-handle>
+            <div class="social-proof__handle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8l4 4-4 4M6 8l-4 4 4 4"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="social-proof__labels">
+            <span class="social-proof__label">Before</span>
+            <span class="social-proof__label">After 4 Weeks</span>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Testimonials {%- endcomment -%}
+    <div class="social-proof__testimonials fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' -%}
+          <div class="social-proof__card" {{ block.shopify_attributes }}>
+            <div class="social-proof__stars">
+              {%- for i in (1..5) -%}
+                <svg class="social-proof__star" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+              {%- endfor -%}
+            </div>
+
+            <p class="social-proof__quote">"{{ block.settings.quote }}"</p>
+
+            <div class="social-proof__author">
+              <div class="social-proof__avatar">
+                {%- if block.settings.avatar != blank -%}
+                  <img src="{{ block.settings.avatar | image_url: width: 64 }}" alt="{{ block.settings.name }}" loading="lazy">
+                {%- else -%}
+                  {{ block.settings.name | slice: 0 }}
+                {%- endif -%}
+              </div>
+              <div>
+                <p class="social-proof__name">{{ block.settings.name }}</p>
+                <p class="social-proof__badge">
+                  {%- if block.settings.verified -%}
+                    <svg class="social-proof__verified" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                  {%- endif -%}
+                  {{ block.settings.badge }}
+                </p>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_summary -%}
+      <p class="social-proof__summary fade-up">
+        <span class="social-proof__summary-highlight">{{ section.settings.customer_count }}</span> {{ section.settings.summary_text }}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.querySelector('[data-comparison-slider]');
+    if (!slider) return;
+
+    const handle = slider.querySelector('[data-slider-handle]');
+    const afterImage = slider.querySelector('[data-after-image]');
+    let isDown = false;
+
+    function updateSlider(x) {
+      const rect = slider.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      pos = Math.max(0, Math.min(1, pos));
+
+      handle.style.left = `${pos * 100}%`;
+      afterImage.style.clipPath = `inset(0 ${(1 - pos) * 100}% 0 0)`;
+    }
+
+    slider.addEventListener('mousedown', (e) => {
+      isDown = true;
+      updateSlider(e.clientX);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      updateSlider(e.clientX);
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+
+    slider.addEventListener('touchstart', (e) => {
+      updateSlider(e.touches[0].clientX);
+    });
+
+    slider.addEventListener('touchmove', (e) => {
+      updateSlider(e.touches[0].clientX);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Social Proof",
+  "class": "section-social-proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Real Results"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "See the Transformation"
+    },
+    {
+      "type": "header",
+      "content": "Before/After Comparison"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comparison",
+      "label": "Show Before/After Slider",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After Image"
+    },
+    {
+      "type": "header",
+      "content": "Summary"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "Show Summary",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "customer_count",
+      "label": "Customer Count",
+      "default": "10,000+"
+    },
+    {
+      "type": "text",
+      "id": "summary_text",
+      "label": "Summary Text",
+      "default": "happy customers and counting"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "I noticed a change after one week... my skin is noticeably brighter and glowing."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show Verified Icon",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I noticed a change after one week... my skin is noticeably brighter and glowing.",
+            "name": "Sarah M.",
+            "badge": "Verified Buyer",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My fine lines around my eyes have visibly diminished. This serum actually works!",
+            "name": "Jennifer K.",
+            "badge": "Verified Buyer",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My skin is fuller and less crinkly. This is the only serum that delivered real results.",
+            "name": "Lisa R.",
+            "badge": "Verified Buyer",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

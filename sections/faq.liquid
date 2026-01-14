@@ -1,0 +1,425 @@
+{%- comment -%}
+  RELEVER THEME - FAQ SECTION
+  Accordion-style FAQ with Schema.org FAQPage markup
+{%- endcomment -%}
+
+<style>
+  .faq {
+    background: var(--color-cream);
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .faq__inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .faq__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .faq__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .faq__eyebrow::before,
+  .faq__eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .faq__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .faq__subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(45, 45, 45, 0.75);
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .faq__item {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow var(--transition-medium);
+  }
+
+  .faq__item:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .faq__question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .faq__question:hover {
+    color: var(--color-primary-gold);
+  }
+
+  .faq__question-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-primary-gold);
+    transition: transform var(--transition-medium);
+  }
+
+  .faq__question-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .faq__item.is-open .faq__question-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-medium);
+  }
+
+  .faq__answer-inner {
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: rgba(45, 45, 45, 0.8);
+  }
+
+  .faq__answer-inner p {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .faq__answer-inner p:last-child {
+    margin-bottom: 0;
+  }
+
+  .faq__answer-inner ul {
+    padding-left: var(--spacing-md);
+    margin: var(--spacing-sm) 0;
+  }
+
+  .faq__answer-inner li {
+    margin-bottom: 0.5rem;
+  }
+
+  .faq__cta {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+  }
+
+  .faq__cta-text {
+    font-size: 0.9375rem;
+    color: rgba(45, 45, 45, 0.75);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  @media (max-width: 640px) {
+    .faq {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .faq__question {
+      padding: var(--spacing-sm) var(--spacing-md);
+      font-size: 1rem;
+    }
+
+    .faq__answer-inner {
+      padding: 0 var(--spacing-md) var(--spacing-md);
+    }
+  }
+</style>
+
+<section class="faq section" data-faq>
+  <div class="faq__inner">
+    <div class="faq__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="faq__eyebrow fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="faq__title fade-up">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="faq__subtitle fade-up">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq_item' -%}
+          <div class="faq__item fade-up" style="animation-delay: {{ forloop.index | times: 0.05 }}s" data-faq-item {{ block.shopify_attributes }}>
+            <button class="faq__question" data-faq-trigger aria-expanded="false">
+              {{ block.settings.question }}
+              <span class="faq__question-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer" data-faq-answer>
+              <div class="faq__answer-inner">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_cta -%}
+      <div class="faq__cta fade-up">
+        <p class="faq__cta-text">{{ section.settings.cta_text }}</p>
+        <a href="{{ section.settings.cta_link }}" class="btn btn--primary btn--magnetic">
+          {{ section.settings.cta_button }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- comment -%} FAQ Schema Markup {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'faq_item' -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ block.settings.answer | strip_html | json }}
+          }
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = document.querySelectorAll('[data-faq-item]');
+
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('[data-faq-trigger]');
+      const answer = item.querySelector('[data-faq-answer]');
+
+      trigger.addEventListener('click', function() {
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all other items
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.classList.remove('is-open');
+            otherItem.querySelector('[data-faq-trigger]').setAttribute('aria-expanded', 'false');
+            otherItem.querySelector('[data-faq-answer]').style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current item
+        if (isOpen) {
+          item.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          answer.style.maxHeight = '0';
+        } else {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "section-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Everything you need to know about our Age Defying Serum."
+    },
+    {
+      "type": "header",
+      "content": "CTA"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show CTA",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "CTA Button Text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is the best anti-aging serum for mature skin?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>The best anti-aging serum for mature skin combines proven active ingredients like Vitamin C, peptides, and hyaluronic acid. Our Relever Age Defying Serum is specifically formulated with these ingredients plus marine collagen and resveratrol to address the unique needs of mature skin.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the best anti-aging serum for mature skin?",
+            "answer": "<p>The best anti-aging serum for mature skin combines proven active ingredients that target multiple signs of aging. Our Relever Age Defying Serum features Vitamin C, marine collagen, peptides, and resveratrol—all clinically shown to improve fine lines, firmness, and radiance in mature skin.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do anti-aging serums work?",
+            "answer": "<p>Anti-aging serums deliver concentrated active ingredients deep into the skin. Our formula works through three mechanisms: targeting existing damage (fine lines, uneven tone), defending against future aging (antioxidants), and hydrating for plumper, more resilient skin.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "When should I start using an anti-aging serum?",
+            "answer": "<p>Prevention is key! Most dermatologists recommend starting an anti-aging routine in your mid-to-late 20s. However, it's never too late to start. Our serum is formulated to benefit all skin types and ages, adapting to your skin's specific needs.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does it take to see results?",
+            "answer": "<p>You'll notice immediate hydration and smoothness after your first application. Within 1-2 weeks, expect improved radiance and texture. After 4+ weeks of consistent use, you'll see visible improvements in fine lines, firmness, and overall skin quality.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use this serum with retinol?",
+            "answer": "<p>Yes! Our serum is formulated to complement retinol products. We recommend using our serum in the morning and your retinol at night. If you're new to combining actives, start slowly and monitor your skin's response.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is this suitable for sensitive skin?",
+            "answer": "<p>Absolutely. Our formula is designed to be effective yet gentle. We use skin-identical ingredients and avoid common irritants. However, we always recommend a patch test for those with very sensitive skin.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What makes Relever different from other serums?",
+            "answer": "<p>Unlike many serums that focus on one or two benefits, Relever delivers comprehensive anti-aging through our three-pillar approach: Target (reduce existing signs), Defend (protect from future damage), and Hydrate (restore plumpness). Our unique blend of bioactive ferments and marine collagen sets us apart.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store this serum?",
+            "answer": "<p>Store your serum in a cool, dry place away from direct sunlight. Our airless pump packaging protects the active ingredients from oxidation. There's no need for refrigeration, but some customers enjoy the cooling sensation of a chilled serum.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long will one bottle last?",
+            "answer": "<p>Each 60mL bottle provides approximately 60 days of use when applied twice daily as recommended (1-2 droppers per application). This makes our serum an excellent value for a premium anti-aging treatment.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer a money-back guarantee?",
+            "answer": "<p>Yes! We're confident you'll love your results. We offer a 30-day satisfaction guarantee. If you're not completely satisfied with your purchase, contact our customer service team for a full refund.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

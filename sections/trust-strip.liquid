@@ -1,0 +1,305 @@
+{%- comment -%}
+  RELEVER THEME - TRUST STRIP SECTION
+  Consolidated credibility bar: Press logos + Key stat + Expert badge
+  Maximum impact in minimum space
+{%- endcomment -%}
+
+<style>
+  .trust-strip {
+    background: white;
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+
+  .trust-strip__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  /* Press Logos */
+  .trust-strip__logos {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .trust-strip__label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    white-space: nowrap;
+  }
+
+  .trust-strip__logo {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .trust-strip__logo:hover {
+    opacity: 1;
+  }
+
+  /* Divider */
+  .trust-strip__divider {
+    width: 1px;
+    height: 24px;
+    background: var(--color-border);
+  }
+
+  /* Stat Badge */
+  .trust-strip__stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-dark);
+    white-space: nowrap;
+  }
+
+  .trust-strip__stat-number {
+    font-weight: 700;
+    color: var(--color-primary-gold);
+  }
+
+  /* Trust Badge */
+  .trust-strip__badge {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    white-space: nowrap;
+  }
+
+  .trust-strip__badge-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary-gold);
+  }
+
+  /* Mobile Marquee Animation */
+  @media (max-width: 768px) {
+    .trust-strip {
+      padding: 0.75rem 0;
+    }
+
+    .trust-strip__inner {
+      gap: 0;
+      justify-content: flex-start;
+      animation: trust-scroll 20s linear infinite;
+      width: max-content;
+    }
+
+    .trust-strip__inner > * {
+      padding: 0 1rem;
+    }
+
+    .trust-strip__logos {
+      gap: 1rem;
+    }
+
+    .trust-strip__logo {
+      font-size: 0.75rem;
+    }
+
+    @keyframes trust-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  /* Very small screens */
+  @media (max-width: 480px) {
+    .trust-strip__label {
+      display: none;
+    }
+  }
+</style>
+
+<section class="trust-strip section--no-padding" data-trust-strip>
+  <div class="trust-strip__inner">
+    {%- if section.settings.show_logos -%}
+      <div class="trust-strip__logos">
+        <span class="trust-strip__label">{{ section.settings.logos_label }}</span>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'press' -%}
+            <span class="trust-strip__logo" {{ block.shopify_attributes }}>{{ block.settings.name }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_stat -%}
+      <span class="trust-strip__divider"></span>
+      <div class="trust-strip__stat">
+        <span class="trust-strip__stat-number">{{ section.settings.stat_number }}</span>
+        <span>{{ section.settings.stat_text }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_badge -%}
+      <span class="trust-strip__divider"></span>
+      <div class="trust-strip__badge">
+        <svg class="trust-strip__badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        {{ section.settings.badge_text }}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Duplicate for mobile marquee {%- endcomment -%}
+    <div class="trust-strip__duplicate" aria-hidden="true" style="display: none;">
+      {%- if section.settings.show_logos -%}
+        <div class="trust-strip__logos">
+          <span class="trust-strip__label">{{ section.settings.logos_label }}</span>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'press' -%}
+              <span class="trust-strip__logo">{{ block.settings.name }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_stat -%}
+        <span class="trust-strip__divider"></span>
+        <div class="trust-strip__stat">
+          <span class="trust-strip__stat-number">{{ section.settings.stat_number }}</span>
+          <span>{{ section.settings.stat_text }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_badge -%}
+        <span class="trust-strip__divider"></span>
+        <div class="trust-strip__badge">
+          <svg class="trust-strip__badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          {{ section.settings.badge_text }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Enable duplicate for mobile marquee
+  (function() {
+    const dup = document.querySelector('.trust-strip__duplicate');
+    if (dup && window.innerWidth <= 768) {
+      dup.style.display = 'contents';
+    }
+    window.addEventListener('resize', function() {
+      if (dup) {
+        dup.style.display = window.innerWidth <= 768 ? 'contents' : 'none';
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Trust Strip",
+  "class": "section-trust-strip",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Press Logos"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logos",
+      "label": "Show Press Logos",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "logos_label",
+      "label": "Label Text",
+      "default": "Trusted By"
+    },
+    {
+      "type": "header",
+      "content": "Key Stat"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stat",
+      "label": "Show Key Stat",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_number",
+      "label": "Stat Number",
+      "default": "93%"
+    },
+    {
+      "type": "text",
+      "id": "stat_text",
+      "label": "Stat Text",
+      "default": "saw smoother skin"
+    },
+    {
+      "type": "header",
+      "content": "Trust Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Trust Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Formulated by Cosmetic Chemists"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "press",
+      "name": "Press Logo / Metric",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Text",
+          "default": "10,000+ Women"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Strip",
+      "blocks": [
+        { "type": "press", "settings": { "name": "10,000+ Women" } },
+        { "type": "press", "settings": { "name": "4.8/5 Rating" } },
+        { "type": "press", "settings": { "name": "90-Day Guarantee" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

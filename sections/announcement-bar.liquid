@@ -1,0 +1,190 @@
+{%- comment -%}
+  RELEVER THEME - ANNOUNCEMENT BAR
+  Top bar with promotional message and gold accent
+{%- endcomment -%}
+
+{%- if section.settings.show_announcement -%}
+<style>
+  .announcement-bar {
+    background: var(--color-primary-dark);
+    color: var(--color-primary-gold);
+    padding: 0.75rem var(--spacing-md);
+    text-align: center;
+    position: relative;
+    z-index: 101;
+  }
+
+  .announcement-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+  }
+
+  .announcement-bar__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    transition: opacity var(--transition-fast);
+  }
+
+  .announcement-bar__link:hover {
+    opacity: 0.8;
+    color: var(--color-primary-gold);
+  }
+
+  .announcement-bar__icon {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .announcement-bar__close {
+    position: absolute;
+    right: var(--spacing-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    opacity: 0.5;
+    border-radius: var(--radius-full);
+    transition: opacity var(--transition-fast), background var(--transition-fast);
+  }
+
+  .announcement-bar__close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .announcement-bar__close svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .announcement-bar.hidden {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .announcement-bar__link {
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .announcement-bar__close {
+      right: var(--spacing-xs);
+    }
+  }
+</style>
+
+<div class="announcement-bar" data-announcement-bar>
+  <div class="announcement-bar__inner">
+    {%- if section.settings.link != blank -%}
+      <a href="{{ section.settings.link }}" class="announcement-bar__link">
+        <span class="announcement-bar__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </span>
+        <span>{{ section.settings.text }}</span>
+        <span class="announcement-bar__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </span>
+      </a>
+    {%- else -%}
+      <span class="announcement-bar__link">
+        <span class="announcement-bar__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </span>
+        <span>{{ section.settings.text }}</span>
+        <span class="announcement-bar__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </span>
+      </span>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_close -%}
+    <button class="announcement-bar__close" aria-label="Dismiss" data-announcement-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  {%- endif -%}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const announcementBar = document.querySelector('[data-announcement-bar]');
+    const closeBtn = document.querySelector('[data-announcement-close]');
+    const header = document.querySelector('[data-header]');
+
+    // Check if dismissed
+    if (sessionStorage.getItem('announcement-dismissed') === 'true') {
+      if (announcementBar) announcementBar.classList.add('hidden');
+    } else {
+      if (header) header.classList.add('header--announcement-active');
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        announcementBar.classList.add('hidden');
+        sessionStorage.setItem('announcement-dismissed', 'true');
+        if (header) header.classList.remove('header--announcement-active');
+      });
+    }
+  });
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "section-announcement",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "LIMITED TIME: SUBSCRIBE TO SAVE 20% OFF"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close",
+      "label": "Show Close Button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

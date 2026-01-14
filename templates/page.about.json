@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "brand-story": {
+      "type": "brand-story",
+      "settings": {
+        "eyebrow": "Our Story",
+        "title": "Who Is",
+        "title_highlight": "Relever?",
+        "description": "Relever is a luxury skincare brand dedicated to timeless beauty. We believe radiant, healthy skin is achievable at any age. Our science-backed formulations combine the finest active ingredients with elegant simplicity—because sophisticated women deserve skincare that delivers real results without compromise.",
+        "quote": "We Speak the Language of Skin.",
+        "show_values": true
+      }
+    },
+    "three-pillars": {
+      "type": "three-pillars",
+      "settings": {
+        "eyebrow": "Our Philosophy",
+        "title": "The Three Pillars of Youthful Skin",
+        "subtitle": "Our approach to anti-aging is built on three foundational principles."
+      }
+    },
+    "ingredients": {
+      "type": "ingredients",
+      "settings": {
+        "eyebrow": "Our Ingredients",
+        "title": "Science-Backed Actives",
+        "subtitle": "Every ingredient in our formula is carefully selected for maximum efficacy."
+      }
+    },
+    "final-cta": {
+      "type": "final-cta",
+      "settings": {
+        "eyebrow": "Ready to Transform?",
+        "title": "Experience the",
+        "title_highlight": "Difference",
+        "cta_text": "Shop Now"
+      }
+    }
+  },
+  "order": [
+    "brand-story",
+    "three-pillars",
+    "ingredients",
+    "final-cta"
+  ]
+}

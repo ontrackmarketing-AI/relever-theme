@@ -1,0 +1,580 @@
+{%- comment -%}
+  RELEVER THEME - SCIENCE RESULTS SECTION
+  Consolidated section combining How It Works + Results Timeline
+  Compact, visual-first design - all fits on one screen
+{%- endcomment -%}
+
+<style>
+  .science-results {
+    background: var(--color-cream);
+    padding: var(--spacing-xl) 0;
+    overflow: hidden;
+  }
+
+  .science-results__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .science-results__header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .science-results__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .science-results__eyebrow::before,
+  .science-results__eyebrow::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--color-primary-gold);
+  }
+
+  .science-results__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .science-results__subtitle {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Three Pillars - Compact Grid */
+  .science-results__pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .science-results__pillar {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-base);
+  }
+
+  .science-results__pillar:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-gold);
+  }
+
+  .science-results__pillar-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-gold);
+  }
+
+  .science-results__pillar-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .science-results__pillar-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: 0.375rem;
+  }
+
+  .science-results__pillar-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-light);
+  }
+
+  /* Timeline Progress Bar */
+  .science-results__timeline {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .science-results__timeline-label {
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .science-results__timeline-bar {
+    position: relative;
+    height: 4px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .science-results__timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-primary-gold) 0%, var(--color-primary-gold) 100%);
+    border-radius: var(--radius-full);
+    animation: progress-fill 2s ease-out forwards;
+  }
+
+  @keyframes progress-fill {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .science-results__timeline-stages {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .science-results__stage {
+    text-align: center;
+    flex: 1;
+  }
+
+  .science-results__stage-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--color-primary-gold);
+    border-radius: var(--radius-full);
+    margin: 0 auto var(--spacing-xs);
+    position: relative;
+  }
+
+  .science-results__stage-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(201, 162, 39, 0.3);
+    border-radius: var(--radius-full);
+  }
+
+  .science-results__stage-time {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 0.125rem;
+  }
+
+  .science-results__stage-result {
+    font-size: 0.6875rem;
+    color: var(--color-text-light);
+  }
+
+  /* Stats Row */
+  .science-results__stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+  .science-results__stat {
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .science-results__stat-number {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-primary-gold);
+    line-height: 1;
+  }
+
+  .science-results__stat-label {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .science-results {
+      padding: var(--spacing-lg) 0;
+    }
+
+    .science-results__pillars {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-sm);
+    }
+
+    .science-results__pillar {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .science-results__pillar-icon {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .science-results__pillar-content {
+      flex: 1;
+    }
+
+    .science-results__timeline {
+      padding: var(--spacing-md);
+    }
+
+    .science-results__stage-result {
+      display: none;
+    }
+
+    .science-results__stats {
+      gap: var(--spacing-md);
+    }
+
+    .science-results__stat-number {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<section class="science-results section" data-science-results>
+  <div class="science-results__inner">
+    <div class="science-results__header fade-up">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="science-results__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 class="science-results__title">{{ section.settings.title }}</h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="science-results__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Three Pillars {%- endcomment -%}
+    <div class="science-results__pillars fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <div class="science-results__pillar" {{ block.shopify_attributes }}>
+            <div class="science-results__pillar-icon">
+              {%- case block.settings.icon -%}
+                {%- when 'target' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                {%- when 'droplet' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                {%- when 'restore' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M23 4v6h-6M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+              {%- endcase -%}
+            </div>
+            <div class="science-results__pillar-content">
+              <h3 class="science-results__pillar-title">{{ block.settings.title }}</h3>
+              <p class="science-results__pillar-text">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Timeline Progress Bar {%- endcomment -%}
+    {%- if section.settings.show_timeline -%}
+      <div class="science-results__timeline fade-up">
+        <p class="science-results__timeline-label">Your Results Timeline</p>
+        <div class="science-results__timeline-bar">
+          <div class="science-results__timeline-progress"></div>
+        </div>
+        <div class="science-results__timeline-stages">
+          <div class="science-results__stage">
+            <div class="science-results__stage-dot"></div>
+            <p class="science-results__stage-time">{{ section.settings.stage_1_time }}</p>
+            <p class="science-results__stage-result">{{ section.settings.stage_1_result }}</p>
+          </div>
+          <div class="science-results__stage">
+            <div class="science-results__stage-dot"></div>
+            <p class="science-results__stage-time">{{ section.settings.stage_2_time }}</p>
+            <p class="science-results__stage-result">{{ section.settings.stage_2_result }}</p>
+          </div>
+          <div class="science-results__stage">
+            <div class="science-results__stage-dot"></div>
+            <p class="science-results__stage-time">{{ section.settings.stage_3_time }}</p>
+            <p class="science-results__stage-result">{{ section.settings.stage_3_result }}</p>
+          </div>
+          {%- if section.settings.stage_4_time != blank -%}
+            <div class="science-results__stage">
+              <div class="science-results__stage-dot"></div>
+              <p class="science-results__stage-time">{{ section.settings.stage_4_time }}</p>
+              <p class="science-results__stage-result">{{ section.settings.stage_4_result }}</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Stats Row {%- endcomment -%}
+    {%- if section.settings.show_stats -%}
+      <div class="science-results__stats fade-up">
+        {%- if section.settings.stat_1_number != blank -%}
+          <div class="science-results__stat">
+            <span class="science-results__stat-number">{{ section.settings.stat_1_number }}</span>
+            <span class="science-results__stat-label">{{ section.settings.stat_1_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_2_number != blank -%}
+          <div class="science-results__stat">
+            <span class="science-results__stat-number">{{ section.settings.stat_2_number }}</span>
+            <span class="science-results__stat-label">{{ section.settings.stat_2_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_3_number != blank -%}
+          <div class="science-results__stat">
+            <span class="science-results__stat-number">{{ section.settings.stat_3_number }}</span>
+            <span class="science-results__stat-label">{{ section.settings.stat_3_label }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Science & Results",
+  "class": "section-science-results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How It Works"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Three powerful pillars working together to transform your skin."
+    },
+    {
+      "type": "header",
+      "content": "Timeline"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timeline",
+      "label": "Show Timeline",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stage_1_time",
+      "label": "Stage 1 Time",
+      "default": "Day 1"
+    },
+    {
+      "type": "text",
+      "id": "stage_1_result",
+      "label": "Stage 1 Result",
+      "default": "Instant hydration"
+    },
+    {
+      "type": "text",
+      "id": "stage_2_time",
+      "label": "Stage 2 Time",
+      "default": "Week 2"
+    },
+    {
+      "type": "text",
+      "id": "stage_2_result",
+      "label": "Stage 2 Result",
+      "default": "Visible radiance"
+    },
+    {
+      "type": "text",
+      "id": "stage_3_time",
+      "label": "Stage 3 Time",
+      "default": "Week 4+"
+    },
+    {
+      "type": "text",
+      "id": "stage_3_result",
+      "label": "Stage 3 Result",
+      "default": "Fine line reduction"
+    },
+    {
+      "type": "text",
+      "id": "stage_4_time",
+      "label": "Stage 4 Time",
+      "default": "Week 8"
+    },
+    {
+      "type": "text",
+      "id": "stage_4_result",
+      "label": "Stage 4 Result",
+      "default": "Firmer, more resilient skin"
+    },
+    {
+      "type": "header",
+      "content": "Statistics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Statistics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 Number",
+      "default": "93%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "Smoother Skin"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 Number",
+      "default": "87%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "More Radiant"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 Number",
+      "default": "4 weeks"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 Label",
+      "default": "To Transform"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "target", "label": "Target" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "restore", "label": "Restore" }
+          ],
+          "default": "target"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Target"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Addresses visible signs of aging at the cellular level."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Science & Results",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "target",
+            "title": "Target",
+            "description": "Addresses visible signs of aging at the cellular level."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Defend",
+            "description": "Protects against environmental stressors and free radicals."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "droplet",
+            "title": "Hydrate",
+            "description": "Delivers deep, lasting hydration that plumps from within."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

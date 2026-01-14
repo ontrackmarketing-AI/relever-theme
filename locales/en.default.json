@@ -1,0 +1,57 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "currency_symbol": "$",
+    "loading": "Loading...",
+    "close": "Close"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "cart": "Cart",
+    "search": "Search"
+  },
+  "header": {
+    "menu": "Menu",
+    "cart": "Cart",
+    "account": "Account",
+    "search": "Search"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue Shopping",
+    "remove": "Remove",
+    "quantity": "Quantity"
+  },
+  "products": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity",
+    "price": "Price",
+    "regular_price": "Regular price",
+    "sale_price": "Sale price"
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Enter your email",
+    "button": "Subscribe",
+    "success": "Thanks for subscribing!",
+    "error": "There was an error. Please try again."
+  },
+  "footer": {
+    "copyright": "All rights reserved"
+  },
+  "sections": {
+    "hero": {
+      "scroll_down": "Scroll to explore"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions"
+    }
+  }
+}
